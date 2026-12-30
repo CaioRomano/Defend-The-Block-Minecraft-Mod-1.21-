@@ -2,8 +2,8 @@
 
 # 🛡️ Defend The Block
 
-**Coloque o Nexus. Sobreviva a todas as noites.**
-**Se ele cair, o mundo acaba — literalmente.**
+**Coloque o Nexus. Sobreviva a cada terceira noite.**
+**Se ele cair, a campanha acaba — e, se voce tiver coragem, o mundo junto.**
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-62B47A?style=for-the-badge)](#-versoes-compativeis)
 [![Fabric](https://img.shields.io/badge/Mod%20Loader-Fabric-DBD0B4?style=for-the-badge)](https://fabricmc.net/)
@@ -736,6 +736,7 @@ tools/                        geradores de textura
 docs/images/                  imagens desta documentacao
 docs/DESENVOLVIMENTO.md       diario tecnico e status de verificacao
 docs/DEVELOPMENT.md           o mesmo diario, em ingles
+docs/CURSEFORGE.md            texto da pagina do projeto no CurseForge
 ```
 
 Cada sub-projeto compila `common/` junto com o seu proprio pacote

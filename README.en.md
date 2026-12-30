@@ -3,7 +3,7 @@
 # 🛡️ Defend The Block
 
 **Place the Nexus. Survive every third night.**
-**If it falls, the world ends — literally.**
+**If it falls, the campaign ends — and, if you dare, the world with it.**
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-62B47A?style=for-the-badge)](#-supported-versions)
 [![Fabric](https://img.shields.io/badge/Mod%20Loader-Fabric-DBD0B4?style=for-the-badge)](https://fabricmc.net/)
@@ -738,6 +738,7 @@ tools/                        texture generators
 docs/images/                  documentation images
 docs/DEVELOPMENT.md           technical diary and verification status
 docs/DESENVOLVIMENTO.md       the same diary, in Portuguese
+docs/CURSEFORGE.md            copy for the CurseForge project page
 ```
 
 Each subproject compiles `common/` together with its own
