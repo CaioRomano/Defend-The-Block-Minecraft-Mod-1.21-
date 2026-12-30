@@ -14,7 +14,9 @@ package com.defendtheblock.entity.turret;
  * de reabastecimento.
  *
  * <p>Cada modulo e um item de livro proprio do mod, com receita propria (ver
- * {@code data/defendtheblock/recipes/turret_module_*.json}). O <b>grau</b> nao
+ * {@code data/defendtheblock/recipe[s]/turret_module_*.json} — {@code recipes}
+ * no 1.20.1, {@code recipe} no 1.21.1, que renomeou as pastas de datapack para
+ * o singular). O <b>grau</b> nao
  * e um item separado: aplicar o mesmo livro de novo na mesma torreta sobe o
  * grau ate {@link #maxGrade()}. Isso mantem uma receita por tipo, em vez de uma
  * receita por combinacao de tipo e grau.
