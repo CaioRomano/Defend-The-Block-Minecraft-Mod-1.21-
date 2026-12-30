@@ -2,8 +2,8 @@
 
 # 🛡️ Defend The Block
 
-**Place the Nexus. Survive every night.**
-**If it falls, the world ends — literally.**
+**Place the Nexus. Survive every third night.**
+**If it falls, the campaign ends — and, if you dare, the world with it.**
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-62B47A?style=for-the-badge)](#-supported-versions)
 [![Fabric](https://img.shields.io/badge/Mod%20Loader-Fabric-DBD0B4?style=for-the-badge)](https://fabricmc.net/)
@@ -12,9 +12,6 @@
 **English** · [Português (Brasil)](README.md)
 
 </div>
-
-> 🖼️ **`docs/images/hero.png`** — cover image: the Nexus glowing at the centre of
-> a base ringed with turrets, the horde closing in at night. Landscape, ~1280x480.
 
 ---
 
@@ -36,7 +33,7 @@
 you out of the open world you already know.
 
 You craft and place a single block — the **Nexus**. From that moment on,
-**every night** a horde of hostile mobs spawns around it and marches in with one
+**every 3 days** a horde of hostile mobs spawns around it and marches in with one
 goal: tearing it down. These are not the usual dumb mobs. They **mine** through
 your wall, **blow up** whatever blocks the way, **build ladders** to climb what
 you built, and **bridge** across gaps if you hide the Nexus up high.
@@ -44,25 +41,27 @@ you built, and **bridge** across gaps if you hide the Nexus up high.
 The days are yours to prepare: raise walls, dig moats, place automatic
 **arrow turrets** and customise them. The nights are yours to hold the line.
 
-If the Nexus falls, **the mod deletes the world folder**. There is no second
-chance — though you can turn that off in the config and keep just the defeat
-message.
+If the Nexus falls, the campaign ends and defeat shows on screen. And, if you
+want the real wager, there is a mode where the mod **deletes the world folder**
+— off by default, switched on deliberately by those who are up for it.
 
 ### ✨ What it offers
 
 | | Feature |
 |---|---|
 | 🔷 | **The Nexus** — an indestructible block only invaders can hurt. Once placed, it stays. |
-| 🌙 | **An invasion every night**, with no fixed mob count: as long as night lasts, one dies, another spawns. |
+| 🌙 | **An invasion every 3 days**, with no fixed mob count: as long as night lasts, one dies, another spawns. |
 | 📈 | **Difficulty that actually grows** — more mobs alive, more health, more damage, better gear. |
 | 🏹 | **Automatic arrow turret** with 5 material tiers. |
 | 📚 | **9 turret modules** to customise attributes — but only 2 per turret. |
 | 🧠 | **Siege AI**: mining, blowing up, climbing, bridging, breaking doors, setting fires. |
 | 🛡️ | **Walling in the Nexus works** — real cover genuinely blocks damage. |
-| 🕐 | **A 3-day grace period** before the first invasion, with an on-screen warning. |
+| 🕐 | **Day counters** on screen: days alive, invasions survived, and days left until the next one. |
+| 💠 | **A repairable Nexus** — diamonds, during the peaceful days between invasions. |
 | 🧹 | **The terrain resets at dawn**: everything the horde built is cleaned up. |
 | 💎 | **Loot** scattered around the Nexus for every night survived. |
-| ⚙️ | **64 configuration options** — from Nexus health to every ability chance. |
+| 💀 | **All-in mode** (optional, off by default): defeat deletes the world folder. |
+| ⚙️ | **68 configuration options** — from Nexus health to every ability chance. |
 
 ---
 
@@ -100,20 +99,22 @@ Works for **single player** and **dedicated servers** alike.
 <table>
 <tr><td>
 
-### 💀 This mod deletes your save
+### 💀 The mode that deletes your save
 
-When the Nexus falls, the mod kicks every player, shuts the server down and
-**deletes the world folder**. That is the challenge's game over, and it is
-**irreversible**.
+The mod has a mode where defeat **deletes the world folder**: the Nexus falls,
+every player is kicked, the server shuts down and the save is gone. It is
+**irreversible** — no recycle bin, no undo.
 
-To keep just the defeat message without losing the world, edit
+**It ships turned off.** By default, defeat only shows the message and ends the
+campaign; your world stays put. To switch the real wager on, edit
 `config/defendtheblock.json`:
 
 ```json
-{ "deleteWorldOnNexusDestroyed": false }
+{ "deleteWorldOnNexusDestroyed": true }
 ```
 
-**Try the mod on a throwaway world before committing to a real one.**
+If you do switch it on: **do it on a world you accept losing.** The mod will not
+ask again when the moment comes.
 
 </td></tr>
 </table>
@@ -139,8 +140,8 @@ an eye of ender. Take your time — the next step is permanent.
 
 **Pick the spot carefully and place the Nexus.** After this it never comes back
 out. Prefer flat ground with room to build around it. Remember that everything
-within 1 chunk becomes **free of natural spawning** — your yard is safe by
-default.
+closer than 4 chunks becomes **free of aggressive mob spawning** — your yard is
+safe by default.
 
 </td></tr>
 <tr><td><h3 align="center">3</h3></td><td>
@@ -170,9 +171,6 @@ itself up. The next night brings more mobs, tougher and better armed.
 </td></tr>
 </table>
 
-> 🖼️ **`docs/images/primeira-noite.png`** — the first invasion arriving: the
-> horde seen from atop the wall, HUD visible in the corner.
-
 ---
 
 ## 🏗️ What you build
@@ -199,12 +197,7 @@ O D O      E = Eye of Ender
   take its health down.
 - **400 health** by default. Reach zero and it is over.
 
-> 🖼️ **`docs/images/nexus.png`** — the Nexus just placed, with its activation
-> particles and the HUD showing a full health bar.
-
 ### 🏹 Arrow Turret
-
-![Turret texture](docs/images/textura_torreta.png)
 
 ```
  C         C = Crossbow
@@ -254,12 +247,6 @@ one is artillery. Turrets **never hit each other**, and a turret standing in
 front of another **blocks its line of fire** — destroy the one in front and the
 shot goes through again.
 
-> 🖼️ **`docs/images/torreta-niveis.png`** — the five turrets side by side,
-> showing the texture difference per tier.
-
-> 🖼️ **`docs/images/aba-torreta.png`** — the stats screen open, with health,
-> ammo, damage/range/reload and installed modules.
-
 ### 📚 Turret modules
 
 **Tier** raises everything at once, so it offers no choice: two emerald turrets
@@ -299,9 +286,6 @@ Details worth knowing:
 - 💾 **The book is only consumed when something changes.** Refusal for a full
   slot or a maxed grade returns the item.
 - ⚡ **Rate of Fire stacks with Quick Charge**, it does not replace it.
-
-> 🖼️ **`docs/images/modulos.png`** — the nine module books side by side in the
-> creative tab, showing their distinct colours.
 
 ### 🔮 Gathering Totem
 
@@ -366,30 +350,61 @@ in later; plus **Nether** reinforcements — magma cube, wither skeleton, blaze,
 zombified piglin, piglin brute, hoglin and ghast. Endermen are deliberately left
 out.
 
-> 🖼️ **`docs/images/horda.png`** — a late-game night arriving in force, showing
-> the mob density at the high cap.
+### 🕐 The 3-day cycle
 
-### 🕐 The 3-day grace period
+Placing the Nexus does **not** throw an invasion at you that same night: you get
+3 in-game days to prepare (`gracePeriodDays`). And from then on the rhythm is the
+same — **one invasion every 3 days** (`daysBetweenWaves`), with two quiet nights
+in between to rebuild, mine and repair.
 
-Placing the Nexus does **not** throw an invasion at you that same night. You get
-3 in-game days to prepare. Each dawn an on-screen warning tells you how many days
-remain, and on the debut day it announces the invasion is that very night — raid
-horn included.
+Each dawn an on-screen warning tells you how many days remain, and on the day of
+the invasion it announces it is that very night — raid horn included. The side
+panel carries the same countdown at all times, along with **how many days you
+have been alive** and **how many invasions you have survived**.
+
+The dates come from a **grid** anchored on the first allowed day, not from "the
+last invasion plus 3 days". The difference shows when a night passes unused —
+server down, Nexus placed in the small hours: the sequence does not drift, the
+coming dates stay 3 apart from the anchor.
 
 The already-announced day is saved, so reconnecting or restarting the server does
 not repeat the message.
+
+### 💠 Repairing the Nexus
+
+**Diamond in hand, click the Nexus.** Each diamond restores 20 health
+(`nexusRepairPerDiamond`), one unit per click — from empty to full is 20
+diamonds. The loot from every night survived helps foot the bill.
+
+It only works **between** invasions. Mid-siege, repair is off by default
+(`nexusRepairDuringInvasion`), because the horde takes 3 health per hit while a
+single diamond gives back 20: with repair allowed during the night, anyone with
+diamonds stashed has an immortal Nexus. That is what the peaceful days are
+for.
 
 ### 🏡 The safe yard and the invasion ring
 
 Two concentric regions around the Nexus, with different rules:
 
-- **No-spawn zone** — the Nexus chunk **plus every adjacent one** (3x3 by
-  default). **No hostile mob spawns there**, neither the invasion nor vanilla
-  natural spawning. Anything near the Nexus marched in from outside. This does
-  **not** affect players or passive mobs — animals spawn normally.
-- **Invasion ring** — a circular band starting where the safe square ends,
-  extending 3 chunks out. With the defaults, invaders spawn between chunk 2 and
-  chunk 4 from the Nexus.
+- **No-spawn zone** — everything closer than **4 chunks** to the Nexus
+  (`minSpawnChunkDistance`), measured **in 3D**: a sphere of 64 blocks radius.
+  **No aggressive mob spawns there**, neither the invasion nor the usual night
+  spawning. Anything near the Nexus marched in from outside. This does **not**
+  affect players or passive mobs — animals spawn normally. Outside the sphere,
+  natural spawning is back to vanilla.
+
+  Being 3D matters: the protection **ends vertically**. A cave 80 blocks below
+  the base is still mob territory, because being 80 blocks under the Nexus is
+  further from it than open ground 4 chunks away. Were it an infinitely tall
+  column, a buried base would sterilise the entire world beneath it.
+- **Invasion ring** — a circular band starting exactly at the minimum distance
+  and extending 3 chunks out. With the defaults, invaders spawn between chunk 4
+  and chunk 6 from the Nexus, and march in from there.
+
+> [!NOTE]
+> The whole ring is **always loaded** (see `forcedChunkRadius`): were it outside
+> the loaded area, the wave would come up empty whenever you walked away. That
+> is why the loaded radius is never smaller than the ring's outer edge.
 
 ### 🧠 They are not stupid
 
@@ -405,18 +420,29 @@ Some invaders also carry abilities that change the game:
 | All but creeper | 🚪 **Break down closed doors** instead of just opening them | 100% |
 | 🕷️ Spider | Climbs walls and **shoots web** that pins the target | 25% |
 | 💥 Creeper | **Blows itself up on the obstacle** blocking the horde, 3s fuse after touching it. **Does not damage the Nexus** | 100% |
-| 🧟 Zombie | ⛏️ **Pickaxe**: mines through the wall in the way | 18% |
-| 🧟 Zombie | 🪜 **Ladders**: builds a ladder column up the obstacle | 16% |
-| 🧟 Zombie | 🧱 **Builder**: raises a path or pillar to the Nexus, far faster than a regular invader | 12% |
-| 🧟 Zombie | 🔥 **Firestarter**: sets wooden obstacles alight instead of breaking them | 10% |
+| 🧟 Zombie | ⛏️🔥 **Sapper**: opens a way through, picking the tool by material — flint and steel on wood, pickaxe on everything else. The **only** one that digs a descending **tunnel** to reach a buried Nexus | 28% |
+| 🧟 Zombie | 🪜 **Builder**: the **only** invader that places blocks. Builds a climb flush against a tall wall and raises a ramp to a suspended Nexus, always with ladders on every free side | 28% |
 | 🧟 Zombie | 💣 **TNT**: **throws** a single TNT in an arc, like a projectile | 7% |
 
-Each zombie gets **at most one** of these. When the **Nexus is suspended in the
-air**, the chances for ladder and builder zombies are multiplied by 2.5 — those
-are precisely the two abilities that solve that scenario.
+Each zombie gets **at most one** of these. **No other invader places blocks or
+ladders** — anyone who is not a builder only knows how to *climb* what already
+exists, so killing the builder closes the path it was opening.
 
-> 🖼️ **`docs/images/habilidades.png`** — a collage showing a zombie mining the
-> wall, another building a ladder and a creeper about to blow up an obstacle.
+The horde adapts to the shape of your base, and **the two adaptations mirror
+each other**:
+
+- **Nexus suspended in the air** (tower, platform) — the builder's chance is
+  multiplied by 2.5. It raises the ramp, always with ladders on every free side,
+  and the rest of the horde climbs it.
+- **Nexus buried** (basement, bunker) — the sapper's chance is multiplied by
+  2.5. The invasion always spawns at the surface, so it digs a **descending
+  staircase**, 1 wide and 2 tall, towards the block, and the rest of the horde
+  walks down it. Not a shaft: a shaft is something the horde neither descends
+  nor climbs back out of. The tunnel stops at liquid and at anything too hard
+  for a pickaxe (obsidian), and is capped at 128 blocks removed.
+
+In both cases opening a way is the privilege of **one** mob, not of the horde:
+killing whoever was working closes the passage.
 
 ### 🛡️ Walling in the Nexus works
 
@@ -467,9 +493,6 @@ Since invaders **do not drop items** by default, this is the night's reward.
 A panel in the top-right corner tracks the campaign: invasions survived, current
 invasion, mobs alive and spawned tonight, multiplier, and the Nexus health bar.
 
-> 🖼️ **`docs/images/hud.png`** — a crop of the top-right corner with the panel
-> during an active invasion.
-
 | Command | Level | What it does |
 |---|---|---|
 | `/dtb status` | everyone | Campaign state |
@@ -477,6 +500,9 @@ invasion, mobs alive and spawned tonight, multiplier, and the Nexus health bar.
 | `/dtb forcewave` | 2 | Starts the next invasion right now — great for testing |
 | `/dtb stopwave` | 2 | Cancels the current invasion |
 | `/dtb removenexus` | 2 | Removes the Nexus **without deleting the world** |
+| `/dtb setwave <n>` | 2 | Moves the campaign to invasion `n` (difficulty follows) |
+| `/dtb spawnwave <mob>` | 2 | Debug wave with a single type. `reset` restores normal |
+| `/dtb healnexus [n]` | 2 | Heals the Nexus by `n` (no argument fills it) |
 
 ---
 
@@ -491,11 +517,13 @@ is plain JSON: edit, save and restart the world/server.
 | Key | Default | What it does |
 |---|---|---|
 | `nexusMaxHealth` | `400` | Nexus health |
+| `nexusRepairPerDiamond` | `20` | Health restored per diamond used on the Nexus. `0` disables repair |
+| `nexusRepairDuringInvasion` | `false` | Allows repairing the Nexus during an invasion |
 | `nexusDamagePerHit` | `3` | Damage per mob hit |
 | `nexusHitCooldown` | `20` | Ticks between two hits from the same mob (20 = 1s) |
-| `deleteWorldOnNexusDestroyed` | `true` | **Deletes the world on defeat.** Set `false` to only show the message |
+| `deleteWorldOnNexusDestroyed` | `false` | **Deletes the world on defeat.** Set `true` for the real wager — it is irreversible |
 | `keepNexusChunksLoaded` | `true` | Keeps the Nexus chunks loaded (invasions run offline) |
-| `forcedChunkRadius` | `4` | Loaded radius, in chunks (9x9) |
+| `forcedChunkRadius` | `6` | Loaded radius, in chunks (13x13). Never smaller than the invasion ring's edge |
 
 </details>
 
@@ -505,6 +533,7 @@ is plain JSON: edit, save and restart the world/server.
 | Key | Default | What it does |
 |---|---|---|
 | `gracePeriodDays` | `3` | Grace days before the first invasion. `0` disables it |
+| `daysBetweenWaves` | `3` | Days between one invasion and the next. `1` = every night |
 | `mobMultiplier` | `1.0` | Global spawn rate multiplier |
 | `baseSpawnInterval` | `140` | Ticks between spawn batches on invasion 1 |
 | `spawnIntervalStepPerWave` | `6` | How much the interval shrinks per invasion |
@@ -537,9 +566,9 @@ is plain JSON: edit, save and restart the world/server.
 
 | Key | Default | What it does |
 |---|---|---|
-| `noSpawnChunkRadius` | `1` | Radius (chunks) of the no-spawn square. `1` = the 3x3 |
-| `spawnRingChunks` | `3` | Width (chunks) of the circular invasion ring |
-| `attractionChunkRadius` | `4` | Recruitment radius for mobs that spawned on their own |
+| `minSpawnChunkDistance` | `4` | Minimum distance for an aggressive mob to spawn, in chunks, measured in 3D. `4` = a 64-block sphere |
+| `spawnRingChunks` | `3` | Width (chunks) of the circular invasion ring (chunks 4 to 6) |
+| `attractionChunkRadius` | `6` | Recruitment radius for mobs that spawned on their own |
 
 </details>
 
@@ -552,13 +581,14 @@ is plain JSON: edit, save and restart the world/server.
 | `creeperObstacleFuseTicks` | `60` | Creeper fuse after touching the obstacle (3s) |
 | `creeperBreachTimeoutTicks` | `100` | Time spent trying to **reach** the obstacle before lighting up anyway |
 | `spiderWebChance` | `0.25` | Chance of a web-shooting spider |
-| `zombiePickaxeChance` | `0.18` | Chance of a miner zombie |
-| `zombieLadderChance` | `0.16` | Chance of a ladder zombie |
-| `zombieBuilderChance` | `0.12` | Chance of a builder zombie |
-| `zombieFireStarterChance` | `0.10` | Chance of a firestarter zombie |
+| `zombiePickaxeChance` | `0.28` | Chance of a sapper zombie (digs and burns) |
+| `zombieLadderChance` | `0.28` | Chance of a builder zombie (the only block placer) |
 | `zombieTntChance` | `0.07` | Chance of a TNT zombie |
-| `elevatedNexusBuilderBonus` | `2.5` | Ladder/builder multiplier when the Nexus is suspended |
+| `elevatedNexusBuilderBonus` | `2.5` | Builder multiplier when the Nexus is suspended |
+| `buriedNexusMinerBonus` | `2.5` | Sapper multiplier when the Nexus is buried |
 | `invadersCanBridge` | `true` | Mobs build block paths when the Nexus is elevated |
+| `invadersCanTunnel` | `true` | The sapper digs a descending tunnel when the Nexus is buried |
+| `tunnelTicksPerBlock` | `8` | Tunnel pace, in ticks per block removed |
 | `maxMineHardness` | `30.0` | Hardest block an invader can mine |
 | `mineTicksPerHardness` | `14` | Mining pace (higher = slower) |
 | `doorBreakTicksPerHardness` | `10` | Door-breaking pace |
@@ -634,9 +664,9 @@ real ceiling for any one of them is "value × max grade", not the sum of all.
 
 ### 💡 Config recipes
 
-**"I want to play without risking my world"**
+**"I want the real wager: lose the Nexus, lose the world"**
 ```json
-{ "deleteWorldOnNexusDestroyed": false }
+{ "deleteWorldOnNexusDestroyed": true }
 ```
 
 **"My server cannot handle the late nights"**
@@ -687,6 +717,7 @@ pip install pillow                          # only for the first two
 python3 tools/generate_textures.py          # block, item and turret textures
 python3 tools/generate_showcase.py          # showcase images for this documentation
 python3 tools/generate_turret_modules.py    # module books (no external dependency)
+python3 tools/generate_logo.py              # 400x400 logo for the CurseForge page
 ```
 
 The last one does more than textures: from **a single table**, it writes the
@@ -708,6 +739,8 @@ tools/                        texture generators
 docs/images/                  documentation images
 docs/DEVELOPMENT.md           technical diary and verification status
 docs/DESENVOLVIMENTO.md       the same diary, in Portuguese
+docs/CURSEFORGE.md            copy for the CurseForge project page
+docs/curseforge/logo.png      400x400 page logo, generated by script
 ```
 
 Each subproject compiles `common/` together with its own

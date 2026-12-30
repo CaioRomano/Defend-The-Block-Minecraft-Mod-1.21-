@@ -800,3 +800,153 @@ the code.
 Verification: structural `javac` on both versions with no errors, no orphaned
 imports, `en_us` and `pt_br` identical in key set. **Still without `buildAll` and
 without an in-game test.**
+
+**Round eighteen — the minimum spawn distance.** The request was to push spawning
+away from the block: a minimum distance of 4 chunks from the Nexus, configurable,
+with nothing aggressive spawning between the block and that limit — neither the
+invasion nor the usual night spawning — leaving vanilla spawning untouched from
+there outwards.
+
+The `NexusZones` geometry had existed since round nine, it was just phrased the
+other way around: `noSpawnChunkRadius = 1` was the *radius of the safe square*,
+and the ring was added on top of it. Since the request speaks of a minimum
+distance, the key became `minSpawnChunkDistance = 4` and the comparison became
+`dist < minimum` instead of `dist <= radius`. The ring is now counted from it
+(`outer = minimum + width - 1`), so with the defaults invaders spawn between
+chunk 4 and chunk 6 — it used to be between 2 and 4. Blocking natural spawning
+did not change mechanism: it is still the `discard()` on `ENTITY_LOAD`, which
+already read the same function.
+
+The detail that nearly slipped through: **the ring moved outside the loaded
+area.** `forcedChunkRadius` was 4 and covered the old ring exactly. With the ring
+reaching chunk 6, spawn attempts would land in an unloaded chunk whenever the
+player was away, and `findSpawnPos` discards unloaded chunks silently — the night
+would pass with no invaders at all and nothing in the log. The loaded radius now
+has an automatic floor at `NexusZones.outerRadius()`
+(`NexusChunkLoader.forcedRadius`), and the default rose to 6 so the config file
+reflects reality: 13x13 chunks instead of 9x9. Loading less is done by shortening
+the ring, not the radius. `attractionChunkRadius` followed to 6, keeping the
+invariant that the whole ring behaves alike.
+
+Verification: structural `javac` on both versions with no errors, 62/62 config
+keys documented in both READMEs with none missing or extra, and no leftover
+reference to the old key name. **Still without `buildAll` and without an in-game
+test.** Underground bases remain an open question, alongside the rooftop spawn
+point.
+
+**Round nineteen — a 3D distance, the sapper's tunnel, and spawning without
+waste.** The two ends the previous round left open, plus the spawn hot path.
+
+**The rule became 3D.** The minimum distance used to be the square chunk
+neighbourhood, that is, an infinitely tall column: it claimed a cave 80 blocks
+below the base was "0 chunks away" and sterilised the entire world beneath the
+Nexus. `isTooCloseToSpawn` now measures in blocks and in 3D, a sphere of
+`minSpawnChunkDistance * 16`. Horizontally that is almost the same area as
+before (a 128-diameter circle instead of a 112 square); what changes is that the
+protection ends vertically, which is what makes a buried base attackable.
+Verified by simulation: across 20k ring samples, no accepted position sits
+closer than 64.0 blocks to the block, with the Nexus anywhere in its chunk.
+Recruitment (`attractionChunkRadius`) stayed chunk-based on purpose — being
+generous vertically is the wanted behaviour there.
+
+**The tunnel.** `TunnelToNexusGoal` is the exact mirror of
+`BridgeToNexusGoal`: only the sapper digs, only while stuck, and only when the
+Nexus is below. It carves a descending staircase, 1 wide and 2 tall, two blocks
+per step. Choosing a staircase over a shaft is the whole point: a 1x1 shaft is
+something the horde will not descend (long fall, pathfinding penalty) and can
+never climb back out of, whereas a one-block step per stride is something every
+mob walks without knowing anything — the same reason the builder lines its ramp
+with ladders. Unlike the ramp, this goal holds `Control.MOVE`: `AttackNexusGoal`
+still sees no path (that is why this goal woke up), so the mob would open the
+first step and stand there looking at it. Three brakes: liquid aborts (opening an
+ocean inside the tunnel would drown the horde and flood the base through a route
+the player never had a chance to defend), a block above `maxMineHardness` aborts,
+and a 128-block cap. `abort()` always clears `stuckTicks` — without it the mob
+would re-enter this goal next tick and be trapped in it.
+
+Two calibration details. `tunnelTicksPerBlock = 8` instead of the wall-breaking
+pace (`mineTicksPerHardness`, about 21 ticks per stone block): a tunnel is dozens
+of blocks and at wall pace it would not finish within one night. And
+`isNexusBuried` reads the **Nexus's own column** from the heightmap rather than
+the drop down from the mob. The literal mirror of `isNexusElevated` would be
+wrong here: rough terrain puts a mob 4 or 5 blocks above the block constantly,
+and the sapper bonus would fire on surface bases all the time. Eight blocks of
+cover also stays well clear of an ordinary roof, which is a case for breaching,
+not digging.
+
+**The spawn.** `findSpawnPos` used to draw `dx, dz` inside the square containing
+the ring and discard whatever fell outside: with the defaults, **38%** of draws
+were useful (64 valid chunks out of 169), and it gets worse the further out the
+ring goes — at `minSpawnChunkDistance = 8` it would be 11%. That is on a path
+that runs per mob, and the batch exceeds twenty mobs per second in late waves.
+`NexusZones` now precomputes the ring's chunk list (rebuilt only when the config
+changes) and the draw picks an index from it, so every attempt lands in the ring
+— which is why 16 attempts today beat the 32 from before. On top of that: one
+reused `BlockPos.Mutable` for the three reads of each column instead of
+allocating per check, checks ordered cheapest-first (heightmap, arithmetic, block
+states), and **one position draw per batch** instead of one per mob — the zombie
+squad spawns around the same point, which as a bonus makes the horde arrive
+together instead of trickling in from every corner of the ring.
+
+Verification: structural `javac` clean on both versions, no unresolved mod
+symbol, no orphaned imports, 65/65 config keys documented in both READMEs, and
+the geometry checked by simulation. **Still without `buildAll` and without an
+in-game test.**
+
+**Round twenty — the 3-day cycle, the counters and repairing the Nexus.**
+
+**The cycle.** Invasions used to happen every night, with the initial grace
+period merely delaying the first one. The dates now come from a **day grid**
+anchored on the first allowed day: `first`, `first + 3`, `first + 6`. The obvious
+alternative — storing "last invasion + 3" — was rejected because it drifts: a
+night that passes unused (server down, Nexus placed in the small hours) would
+shift every later date, and the player would lose track of when they land. With
+the grid, `isWaveNight(day)` is a modulo and there is no new state to persist.
+Checked by simulation: 16 consecutive days, spacing always 3, the countdown
+correct on every day.
+
+The grace period thereby became **just the first of many intervals** —
+`gracePeriodDays` still defines the debut day, but `daysBetweenWaves` runs
+everything after it. `announceCountdown` followed: it was limited to the period
+before the debut (`day > getFirstInvasionDay()` bailed out), because afterwards
+there was nothing left to count. Now there is a countdown at all times and it is
+the same notice, with different wording for "charging" and for "respite".
+
+**The counters.** `wavesCompleted` already existed and was already on the panel.
+Days alive needed no new state: it is `currentDay - nexusPlacedDay`, and
+`nexusPlacedDay` was already persisted for the grace period. One field went into
+the sync packet (`daysAlive`) and one line into the HUD. The packet's
+`daysUntilInvasion` kept its name because only its meaning changed — it was "days
+to the first", it became "days to the next" — and the lang key `grace_days` gave
+way to `days_until_wave`, which serves both cases.
+
+**The repair.** There was no way at all to restore the Nexus's health, which was
+almost coherent with an invasion every night (there was no when to repair) and
+stops being so with a 3-day cycle: a Nexus at 20% would be doomed forever. It is
+now a diamond in hand and a click on the block, mirroring the turret repair —
+material in hand, one unit per click, anvil sound, new health on the action bar.
+
+The technical detail that decided the implementation: **this cannot be a
+`Block#onUse`**. The signature diverged between versions — 1.20.1 takes a
+`Hand`, 1.21 dropped the parameter and split the "with an item in hand" case into
+`onUseWithItem` — so overriding the method would mean one copy of `NexusBlock`
+per version. Fabric's `UseBlockCallback` has the same signature in both and lives
+in the same module as the `PlayerBlockBreakEvents` the mod already uses, so there
+is no new dependency: registration and logic stayed single, in common code.
+
+Two balance choices. `nexusRepairDuringInvasion = false`: the horde takes 3
+health per hit and one diamond gives back 20, so repairing mid-siege makes the
+block immortal for anyone with diamonds stashed — repair is what you do on the
+peaceful days, and that is what they are for. And the handler returns
+`ActionResult.SUCCESS` **even when it healed nothing** (full Nexus): with `PASS`
+the click would fall through to the diamond's normal behaviour and the player
+would keep trying to repair without understanding why nothing happens.
+
+`/dtb healnexus [n]` came along too, as the test shortcut for the same effect: no
+material cost, no need to stand near the block, and none of the invasion rule.
+
+Verification: structural `javac` clean on both versions, no unresolved mod
+symbol, no orphaned imports, `en_us` and `pt_br` with 121 identical keys and no
+key used in code missing from the lang files, 68/68 config keys documented in
+both READMEs, and the day grid checked by simulation. **Still without `buildAll`
+and without an in-game test.**

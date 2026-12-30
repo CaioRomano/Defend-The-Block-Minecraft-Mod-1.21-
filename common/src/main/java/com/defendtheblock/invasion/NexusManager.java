@@ -131,7 +131,7 @@ public final class NexusManager {
         Text title = Text.translatable("message.defendtheblock.nexus_destroyed").formatted(Formatting.DARK_RED);
         Text subtitle = DtbConfig.get().deleteWorldOnNexusDestroyed
                 ? Text.translatable("message.defendtheblock.world_deleting").formatted(Formatting.RED)
-                : Text.empty();
+                : Text.translatable("message.defendtheblock.campaign_over").formatted(Formatting.GRAY);
 
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
             player.networkHandler.sendPacket(new TitleS2CPacket(title));

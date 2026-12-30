@@ -833,3 +833,154 @@ codigo.
 Verificacao: `javac` estrutural nas duas versoes sem erro, sem import orfao,
 `en_us` e `pt_br` identicas em conjunto de chaves. **Continua sem `buildAll` e
 sem teste em jogo.**
+
+**Decima oitava rodada — a distancia minima de spawn.** O pedido foi afastar o
+nascimento dos mobs: 4 chunks de distancia minima do Nexus, configuravel, e
+nada agressivo nascendo entre o bloco e esse limite — nem a invasao nem o spawn
+natural da noite — deixando o spawn normal do vanilla intacto a partir dali.
+
+A geometria de `NexusZones` ja existia desde a nona rodada, so estava expressa
+ao contrario: `noSpawnChunkRadius = 1` era o *raio do quadrado seguro*, e o anel
+somava em cima dele. Como o pedido fala em distancia minima, a chave virou
+`minSpawnChunkDistance = 4` e a comparacao virou `dist < minimo` em vez de
+`dist <= raio`. O anel passou a ser contado a partir dela
+(`outer = minimo + largura - 1`), entao com os padroes os invasores nascem entre
+o chunk 4 e o chunk 6 — antes era entre 2 e 4. O barramento do spawn natural nao
+mudou de mecanismo: continua sendo o `discard()` no `ENTITY_LOAD`, que ja lia a
+mesma funcao.
+
+O detalhe que quase passou: **o anel saiu de dentro da area carregada.**
+`forcedChunkRadius` era 4 e cobria exatamente o anel antigo. Com o anel indo ate
+o chunk 6, as tentativas de spawn cairiam em chunk descarregado sempre que o
+jogador estivesse longe, e `findSpawnPos` descarta chunk descarregado em
+silencio — a noite passaria sem nenhum invasor, sem nada no log. O raio
+carregado agora tem piso automatico em `NexusZones.outerRadius()`
+(`NexusChunkLoader.forcedRadius`), e o padrao subiu para 6 para o arquivo de
+config refletir a realidade: 13x13 chunks em vez de 9x9. Quem quiser carregar
+menos encurta o anel, nao o raio. `attractionChunkRadius` acompanhou para 6,
+mantendo o invariante de que o anel inteiro se comporta igual.
+
+Verificacao: `javac` estrutural nas duas versoes sem erro, 62/62 chaves de
+config documentadas nos dois READMEs sem faltar nem sobrar, e nenhuma referencia
+sobrando ao nome antigo da chave. **Continua sem `buildAll` e sem teste em
+jogo.** Bases subterraneas seguem como questao aberta, junto com o ponto de
+spawn em telhado.
+
+**Decima nona rodada — distancia em 3D, o tunel do sapador e o spawn sem
+desperdicio.** As duas pontas que a rodada anterior deixou abertas, mais o
+caminho quente do spawn.
+
+**A regra virou 3D.** Antes a distancia minima era a vizinhanca quadrada de
+chunks, ou seja uma coluna de altura infinita: dizia que uma caverna 80 blocos
+abaixo da base estava "a 0 chunk" e esterilizava o mundo inteiro debaixo do
+Nexus. Agora `isTooCloseToSpawn` mede em blocos e em 3D, uma esfera de
+`minSpawnChunkDistance * 16`. Horizontalmente da quase a mesma area de antes
+(circulo de 128 de diametro em vez de quadrado de 112); o que muda e que a
+protecao tem fim na vertical, o que e o que torna uma base enterrada atacavel.
+Conferido por simulacao: em 20 mil amostras do anel, nenhuma posicao aceita fica
+a menos de 64,0 blocos do bloco, com o Nexus em qualquer canto do chunk dele. O
+recrutamento (`attractionChunkRadius`) ficou em chunk de proposito — ali ser
+generoso na vertical e o comportamento desejado.
+
+**O tunel.** `TunnelToNexusGoal` e o espelho exato da `BridgeToNexusGoal`: so o
+sapador cava, so quando esta travado e so quando o Nexus esta abaixo. Cava uma
+escada descendente de 1 de largura e 2 de altura, dois blocos por passo. A
+escolha de escada em vez de poco e o ponto todo: poco de 1x1 a horda nao desce
+(queda alta e penalidade de pathfinding) e nao sobe nunca mais, enquanto degrau
+de um bloco por passo todo mob anda sem saber de nada — o mesmo motivo de o
+construtor forrar a rampa de escadas. Diferente da rampa, este goal fica em
+`Control.MOVE`: o pathfinding da `AttackNexusGoal` ainda nao ve caminho (foi por
+isso que o goal acordou), entao o mob abriria o primeiro degrau e ficaria olhando
+para ele. Tres freios: liquido aborta (abrir oceano dentro do tunel afogaria a
+horda e inundaria a base por um caminho que o jogador nunca teve chance de
+defender), bloco acima de `maxMineHardness` aborta, e teto de 128 blocos. O
+`abort()` sempre zera `stuckTicks` — sem isso o mob voltaria a este goal no tick
+seguinte e ficaria preso nele.
+
+Dois detalhes de calibragem. `tunnelTicksPerBlock = 8` em vez do ritmo de parede
+(`mineTicksPerHardness`, uns 21 ticks por bloco de pedra): um tunel sao dezenas
+de blocos e no ritmo de parede nao terminaria dentro de uma noite. E o
+`isNexusBuried` olha a **coluna do Nexus** pelo heightmap, nao o desnivel ate o
+mob. O espelho literal de `isNexusElevated` estaria errado aqui: terreno
+acidentado poe mob 4 ou 5 blocos acima do bloco toda hora, e o bonus de sapador
+dispararia em base de superficie o tempo todo. Oito blocos de cobertura tambem
+passa longe de um telhado comum, que e caso de arrombar e nao de cavar.
+
+**O spawn.** `findSpawnPos` sorteava `dx, dz` dentro do quadrado que contem o
+anel e descartava o que caia fora: com os padroes, **38%** dos sorteios eram
+uteis (64 chunks validos de 169), e o numero piora quanto mais longe o anel vai —
+com `minSpawnChunkDistance = 8` seriam 11%. Isso num caminho que roda por mob, e
+o lote passa de vinte mobs por segundo nas ondas altas. Agora `NexusZones`
+pre-calcula a lista de chunks do anel (refeita so quando a config muda) e o
+sorteio tira um indice dela, entao toda tentativa cai no anel — por isso 16
+tentativas hoje valem mais que as 32 de antes. Alem disso: um `BlockPos.Mutable`
+reaproveitado nas tres leituras de cada coluna em vez de alocar por checagem,
+checagens na ordem do mais barato para o mais caro (heightmap, aritmetica,
+estados de bloco), e **um sorteio de lugar por lote** em vez de um por mob — o
+pelotao de zumbis nasce em volta do mesmo ponto, que de quebra faz a horda
+chegar junta em vez de pingar um mob de cada canto do anel.
+
+Verificacao: `javac` estrutural limpo nas duas versoes, nenhum simbolo do mod
+sem resolver, sem import orfao, 65/65 chaves de config documentadas nos dois
+READMEs, e a geometria conferida por simulacao. **Continua sem `buildAll` e sem
+teste em jogo.**
+
+**Vigesima rodada — o ciclo de 3 dias, os contadores e o reparo do Nexus.**
+
+**O ciclo.** A invasao era em toda noite, com a carencia inicial atrasando so a
+primeira. Agora as datas saem de uma **grade de dias** ancorada no primeiro dia
+liberado: `primeiro`, `primeiro + 3`, `primeiro + 6`. A alternativa obvia —
+guardar "ultima invasao + 3" — foi descartada porque escorrega: uma noite que
+passe em branco (servidor desligado, Nexus colocado de madrugada) deslocaria
+todas as proximas, e o jogador perderia a referencia de quando elas caem. Com a
+grade, `isWaveNight(day)` e uma conta de modulo e nao ha estado novo para
+persistir. Conferido por simulacao: 16 dias seguidos, separacao sempre 3,
+contagem regressiva correta em todos os dias.
+
+A carencia virou, com isso, **so o primeiro intervalo de muitos** —
+`gracePeriodDays` continua sendo o que define o dia da estreia, mas
+`daysBetweenWaves` manda do resto. O `announceCountdown` acompanhou: ele era
+limitado ao periodo anterior a estreia (`day > getFirstInvasionDay()` saia
+fora), porque depois dela nao havia nada para contar. Agora existe contagem o
+tempo todo e e o mesmo aviso, com um texto diferente para "carregando" e para
+"tregua".
+
+**Os contadores.** `wavesCompleted` ja existia e ja estava no painel. Os dias
+vivos nao precisaram de estado novo: sao `currentDay - nexusPlacedDay`, e
+`nexusPlacedDay` ja era persistido para a carencia. Entrou um campo no pacote de
+sync (`daysAlive`) e uma linha no HUD. O `daysUntilInvasion` do pacote nao
+mudou de nome porque mudou so de significado — era "dias para a primeira", virou
+"dias para a proxima" —, e a chave de lang `grace_days` deu lugar a
+`days_until_wave`, que serve para os dois casos.
+
+**O reparo.** Nao existia nenhuma forma de recuperar vida do Nexus, o que com
+invasao em toda noite era quase coerente (nao havia quando reparar) e com o
+ciclo de 3 dias deixa de ser: um Nexus a 20% ficaria condenado para sempre.
+Agora e diamante na mao e clique no bloco, espelhando o reparo da torreta —
+material na mao, uma unidade por clique, som de bigorna, vida nova na action
+bar.
+
+O detalhe tecnico que decidiu a implementacao: **isto nao da para ser um
+`Block#onUse`**. A assinatura divergiu entre as versoes — o 1.20.1 recebe
+`Hand`, o 1.21 tirou o parametro e separou o caso "com item na mao" em
+`onUseWithItem` —, entao sobrescrever o metodo exigiria uma copia do
+`NexusBlock` por versao. O `UseBlockCallback` do Fabric tem a mesma assinatura
+nas duas e vive no mesmo modulo do `PlayerBlockBreakEvents` que o mod ja usa,
+entao nao ha dependencia nova: registro e logica ficaram um so, no codigo comum.
+
+Duas escolhas de balanceamento. `nexusRepairDuringInvasion = false`: a horda
+tira 3 de vida por golpe e um diamante devolve 20, entao reparo no meio do cerco
+faz do bloco um imortal para quem tem diamante guardado — o reparo e o que se faz
+nos dias de paz, e e para isso que eles existem. E o handler devolve
+`ActionResult.SUCCESS` **tambem quando nao curou nada** (Nexus cheio): com
+`PASS` o clique cairia no comportamento normal do diamante e o jogador ficaria
+tentando reparar sem entender por que nada acontece.
+
+Entrou tambem `/dtb healnexus [n]`, que e o atalho de teste do mesmo efeito: sem
+custo de material, sem precisar estar perto do bloco e sem a regra da invasao.
+
+Verificacao: `javac` estrutural limpo nas duas versoes, nenhum simbolo do mod
+sem resolver, sem import orfao, `en_us` e `pt_br` com 121 chaves identicas e
+nenhuma chave usada no codigo faltando no lang, 68/68 chaves de config
+documentadas nos dois READMEs, e a grade de dias conferida por simulacao.
+**Continua sem `buildAll` e sem teste em jogo.**

@@ -26,6 +26,25 @@ public final class DtbConfig {
     // ------------------------------------------------------------ o Nexus
     /** Vida do bloco Nexus. Cada golpe de mob tira uma fracao disso. */
     public int nexusMaxHealth = 400;
+    /**
+     * Vida devolvida ao Nexus por <b>diamante</b> usado nele (clique com o
+     * diamante na mao). 0 desliga o reparo.
+     *
+     * <p>O diamante e o material dominante da receita do bloco, e o custo e de
+     * proposito alto: com os padroes, recuperar o Nexus do zero custa 20
+     * diamantes. O saque de cada noite sobrevivida ajuda a pagar.
+     */
+    public int nexusRepairPerDiamond = 20;
+    /**
+     * Permite reparar o Nexus <b>durante</b> uma invasao.
+     *
+     * <p>Fica em {@code false} porque o reparo no meio do cerco torna o bloco
+     * praticamente imortal para quem tem diamante guardado: a horda tira 3 de
+     * vida por golpe e um unico diamante devolve 20. Com {@code false}, o
+     * reparo e o que se faz nos dias de paz — e e justamente por isso que os
+     * dias de paz existem.
+     */
+    public boolean nexusRepairDuringInvasion = false;
     /** Dano que um mob comum causa por golpe no Nexus. */
     public int nexusDamagePerHit = 3;
     /** Intervalo (ticks) entre golpes de um mesmo mob no Nexus. */
@@ -33,10 +52,19 @@ public final class DtbConfig {
     /**
      * Apaga a pasta do mundo quando o Nexus e destruido.
      *
-     * <p><b>ATENCAO:</b> isso remove o save permanentemente. Coloque em
-     * {@code false} se voce so quer a mensagem de derrota.
+     * <p><b>ATENCAO:</b> isso remove o save permanentemente, sem desfazer.
+     * Por isso o padrao e {@code false}: a derrota mostra a mensagem, encerra a
+     * campanha e deixa o mundo de pe. Quem quer a aposta de verdade — o save
+     * inteiro na linha — liga em {@code true} de proposito, sabendo o que isso
+     * significa.
+     *
+     * <p>O padrao ja foi {@code true}. Mudou porque um mod publico nao pode
+     * apagar o save de quem so queria experimentar o modo de ondas: o custo de
+     * errar e grande demais para ser o comportamento que vem de fabrica. Um
+     * save antigo com {@code true} gravado no json <b>continua apagando</b> —
+     * a troca vale para config nova.
      */
-    public boolean deleteWorldOnNexusDestroyed = true;
+    public boolean deleteWorldOnNexusDestroyed = false;
     /**
      * Mantem os chunks em volta do Nexus sempre carregados, mesmo sem nenhum
      * jogador por perto (usa o forceload do proprio Minecraft).
@@ -45,11 +73,16 @@ public final class DtbConfig {
     /**
      * Raio, <b>em chunks</b>, da area mantida carregada em volta do Nexus.
      *
-     * <p>0 = so o chunk do Nexus, 1 = 3x3, 4 = 9x9 (o padrao). O padrao cobre
-     * exatamente a area de spawn e de atracao, para que a invasao rode inteira
-     * mesmo sem jogador por perto.
+     * <p>0 = so o chunk do Nexus, 1 = 3x3, 6 = 13x13 (o padrao).
+     *
+     * <p><b>Piso automatico:</b> o mod sempre carrega, no minimo, o anel onde a
+     * invasao nasce ({@code minSpawnChunkDistance + spawnRingChunks - 1}). Um
+     * valor menor que isso e elevado em silencio, porque um invasor que nasce
+     * em chunk descarregado simplesmente nao nasce — e a onda ficaria vazia
+     * sempre que o jogador se afastasse. Para carregar <i>menos</i>, reduza o
+     * anel ({@code spawnRingChunks}) em vez deste numero.
      */
-    public int forcedChunkRadius = 4;
+    public int forcedChunkRadius = 6;
 
     // ----------------------------------------------------------- invasoes
     /**
@@ -61,28 +94,51 @@ public final class DtbConfig {
      * 0 desliga a carencia (invasao ja na primeira noite).
      */
     public int gracePeriodDays = 3;
+    /**
+     * Dias entre uma invasao e a seguinte. O padrao e 3: duas noites em paz
+     * para reconstruir, e na terceira a horda volta.
+     *
+     * <p>1 devolve o comportamento antigo, de invasao em toda noite.
+     *
+     * <p>As datas saem de uma <b>grade</b> ancorada no primeiro dia liberado
+     * (dia da colocacao + {@link #gracePeriodDays}), nao de "a ultima invasao
+     * mais N dias": uma noite que passe em branco — servidor desligado, Nexus
+     * colocado de madrugada — nao desloca todas as proximas.
+     */
+    public int daysBetweenWaves = 3;
     /** Multiplicador global do ritmo de spawn da invasao. */
     public double mobMultiplier = 1.0D;
     /**
-     * Raio, <b>em chunks</b>, da <b>zona livre de spawn</b> em volta do Nexus.
+     * <b>Distancia minima, em chunks</b>, que um mob hostil precisa ter do
+     * Nexus para conseguir nascer. O padrao e 4.
      *
-     * <p>Medido em distancia de Chebyshev (quadrada), que e como o jogo enxerga
-     * vizinhanca de chunk: 0 = so o chunk do Nexus, <b>1 = o chunk do Nexus
-     * mais todos os adjacentes (3x3)</b>, que e o padrao.
+     * <p>Medida em <b>3D</b>, em blocos ({@code chunks * 16}): com o padrao 4,
+     * uma esfera de 64 blocos de raio em volta do bloco. Horizontalmente da
+     * quase a mesma area de uma vizinhanca de 4 chunks; a diferenca e que a
+     * protecao <b>tem fim na vertical</b> — ceu bem alto e caverna funda sao
+     * lugar de mob de novo, porque estar 80 blocos abaixo da base e estar mais
+     * longe do Nexus do que o campo aberto a 4 chunks.
      *
-     * <p>Dentro dessa area <b>nenhum mob hostil nasce</b> — nem a invasao
-     * spawna ali, nem o spawn natural do vanilla. E o quintal seguro da base:
-     * o que aparecer perto do Nexus veio marchando de fora, nao brotou do lado.
+     * <p>A regra vale para <b>todo mob agressivo</b>, nao so para a invasao: o
+     * spawn natural da noite tambem e barrado ali. Fora dessa distancia o mundo
+     * segue com o spawn normal do vanilla. O que aparecer perto do Nexus veio
+     * marchando de fora, nao brotou do lado.
+     *
+     * <p>Nao barra mob <i>andando</i> para dentro, so o nascimento — a checagem
+     * roda quando a entidade entra no mundo.
      */
-    public int noSpawnChunkRadius = 1;
+    public int minSpawnChunkDistance = 4;
     /**
      * Largura, <b>em chunks</b>, do anel onde a invasao nasce, contada a partir
-     * da borda da zona livre de spawn.
+     * de {@code minSpawnChunkDistance}.
      *
-     * <p>Com os padroes (zona livre de raio 1 + anel de 3), os invasores nascem
-     * entre o chunk 2 e o chunk 4 a partir do Nexus. O limite externo e
+     * <p>Com os padroes (distancia minima 4 + anel de 3), os invasores nascem
+     * entre o chunk 4 e o chunk 6 a partir do Nexus. O limite externo e
      * <b>circular</b> (distancia euclidiana), entao a area de spawn e uma coroa
      * em volta do quadrado seguro, nao outro quadrado.
+     *
+     * <p>Este numero manda no custo de {@code forcedChunkRadius}: o anel
+     * inteiro precisa ficar carregado para a onda rodar sem jogador por perto.
      */
     public int spawnRingChunks = 3;
     /**
@@ -90,10 +146,11 @@ public final class DtbConfig {
      * natural, spawner ou ovo) e atraido pelo Nexus e ganha as habilidades de
      * invasor. Endermen sao a unica excecao.
      *
-     * <p>Vale so fora da zona livre de spawn: dentro dela nada nasce para ser
-     * recrutado.
+     * <p>O padrao acompanha a borda externa do anel de invasao, para que um mob
+     * que nasceu sozinho dentro do anel se comporte como os outros que estao
+     * ali. Reduza para que mobs naturais longe do bloco sigam a vida deles.
      */
-    public int attractionChunkRadius = 4;
+    public int attractionChunkRadius = 6;
     // A rampa de dificuldade mora nestes seis valores. Eles foram bem
     // reduzidos no inicio: com os numeros antigos a onda 1 ja saturava um teto
     // de 35 invasores vivos nos primeiros segundos, o que fazia a primeira
@@ -207,27 +264,46 @@ public final class DtbConfig {
      * explosao mal posicionada e melhor que um creeper eternamente empacado.
      */
     public int creeperBreachTimeoutTicks = 100;
+    /** Chance de uma aranha nascer sabendo cuspir teia. */
     public double spiderWebChance = 0.25D;
-    public double zombiePickaxeChance = 0.18D;
-    public double zombieLadderChance = 0.16D;
+    /**
+     * Chance de um zumbi nascer <b>sapador</b>: o que abre passagem pelo
+     * obstaculo.
+     *
+     * <p>Ele escolhe a ferramenta pelo material — isqueiro na madeira,
+     * picareta no resto — entao esta unica chance cobre o que antes eram duas
+     * habilidades separadas (mineiro e incendiario).
+     */
+    public double zombiePickaxeChance = 0.28D;
+    /**
+     * Chance de um zumbi nascer <b>construtor</b>: o unico invasor que coloca
+     * bloco no mundo.
+     *
+     * <p>Ele monta a escalada rente a um obstaculo alto e ergue rampa ate um
+     * Nexus suspenso, sempre com escada nos lados livres para o resto da horda
+     * subir junto. Absorveu a chance do antigo construtor de pilar, que deixou
+     * de existir como habilidade separada.
+     */
+    public double zombieLadderChance = 0.28D;
+    /** Chance de um zumbi nascer com uma unica TNT para arremessar. */
     public double zombieTntChance = 0.07D;
     /**
-     * Chance de um zumbi nascer com isqueiro. Ele nao depende de haver
-     * construcao de madeira por perto para nascer — a habilidade e sorteada
-     * como qualquer outra, e so o <i>uso</i> dela e que precisa de um
-     * obstaculo de madeira.
-     */
-    public double zombieFireStarterChance = 0.10D;
-    /** Chance de um zumbi nascer construtor (ergue caminho/pilar ate o Nexus). */
-    public double zombieBuilderChance = 0.12D;
-    /**
-     * Multiplicador aplicado as chances de zumbi com escada e de zumbi
-     * construtor quando o Nexus esta suspenso no ar ou bem acima do chao.
+     * Multiplicador aplicado a chance de zumbi construtor quando o Nexus esta
+     * suspenso no ar ou bem acima do chao.
      *
-     * <p>Sao justamente as duas habilidades que resolvem esse cenario, entao
-     * faz sentido a horda trazer mais delas quando ele acontece.
+     * <p>E a unica habilidade que resolve esse cenario, entao faz sentido a
+     * horda trazer mais dela quando ele acontece.
      */
     public double elevatedNexusBuilderBonus = 2.5D;
+    /**
+     * Multiplicador aplicado a chance de zumbi sapador quando o Nexus esta
+     * enterrado — o espelho de {@link #elevatedNexusBuilderBonus}.
+     *
+     * <p>A invasao sempre nasce na superficie, entao contra uma base
+     * subterranea o tunel do sapador e o unico caminho. Sem este bonus a horda
+     * chegaria em cima da base com dois ou tres mobs capazes de descer.
+     */
+    public double buriedNexusMinerBonus = 2.5D;
 
     // --------------------------------------------- velocidade dos zumbis
     /** Chance de um zumbi nascer mais lento que o normal. */
@@ -278,6 +354,24 @@ public final class DtbConfig {
      * colocando bloco no mundo.
      */
     public boolean invadersCanBridge = true;
+    /**
+     * Deixa o zumbi sapador cavar um tunel descendente quando fica preso e o
+     * Nexus esta visivelmente abaixo dele — o espelho de
+     * {@link #invadersCanBridge}, para a base subterranea.
+     *
+     * <p>Desligue se nao quiser que a invasao remova bloco do mundo por
+     * iniciativa propria. Com isso desligado, uma base enterrada e bem fechada
+     * fica praticamente inatacavel.
+     */
+    public boolean invadersCanTunnel = true;
+    /**
+     * Ticks por bloco removido pelo tunel do sapador.
+     *
+     * <p>Deliberadamente mais rapido que o {@code mineTicksPerHardness} de
+     * arrombar parede: um tunel sao dezenas de blocos, e no ritmo de parede
+     * (uns 21 ticks por bloco de pedra) ele nao terminaria dentro de uma noite.
+     */
+    public int tunnelTicksPerBlock = 8;
     /**
      * Alcance, em blocos, dentro do qual um invasor mantem o alvo de combate
      * atual (jogador ou torreta) em vez de esquece-lo e voltar para o Nexus.

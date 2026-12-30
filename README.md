@@ -2,8 +2,8 @@
 
 # 🛡️ Defend The Block
 
-**Coloque o Nexus. Sobreviva a todas as noites.**
-**Se ele cair, o mundo acaba — literalmente.**
+**Coloque o Nexus. Sobreviva a cada terceira noite.**
+**Se ele cair, a campanha acaba — e, se voce tiver coragem, o mundo junto.**
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-62B47A?style=for-the-badge)](#-versoes-compativeis)
 [![Fabric](https://img.shields.io/badge/Mod%20Loader-Fabric-DBD0B4?style=for-the-badge)](https://fabricmc.net/)
@@ -12,10 +12,6 @@
 **Português (Brasil)** · [English](README.en.md)
 
 </div>
-
-> 🖼️ **`docs/images/hero.png`** — imagem de capa: o Nexus brilhando no centro de
-> uma base cercada de torretas, com a horda chegando ao fundo durante a noite.
-> Formato paisagem, ~1280x480.
 
 ---
 
@@ -36,8 +32,8 @@
 **Defend The Block** transforma o Minecraft num modo de sobrevivencia por ondas,
 sem tirar voce do mundo aberto de sempre.
 
-Voce fabrica e coloca um bloco — o **Nexus**. A partir daquele momento, **toda
-noite** uma horda de mobs hostis nasce ao redor e marcha ate ele com um unico
+Voce fabrica e coloca um bloco — o **Nexus**. A partir daquele momento, **a cada
+3 dias** uma horda de mobs hostis nasce ao redor e marcha ate ele com um unico
 objetivo: destrui-lo. Eles nao sao os mobs burros de sempre. Eles **cavam** a
 sua parede, **explodem** o que trava a passagem, **montam escadas** para subir
 no que voce construiu e **constroem pontes** se voce esconder o Nexus no alto.
@@ -46,24 +42,27 @@ Voce tem os dias para se preparar: erguer muros, cavar fossos, posicionar
 **torretas de flechas** automaticas e personaliza-las. E tem as noites para
 segurar a linha.
 
-Se o Nexus cair, **o mod apaga a pasta do mundo**. Nao ha segunda chance —
-embora isso seja desligavel na config, se voce preferir so a mensagem de derrota.
+Se o Nexus cair, a campanha acaba e a derrota aparece na tela. E, se voce
+quiser a aposta de verdade, existe um modo em que o mod **apaga a pasta do
+mundo** — desligado por padrao, ligado de proposito por quem topa.
 
 ### ✨ O que ele oferece
 
 | | Recurso |
 |---|---|
 | 🔷 | **O Nexus** — um bloco indestrutivel que so os invasores ferem. Colocou, nao sai mais. |
-| 🌙 | **Invasao toda noite**, sem numero fixo de mobs: enquanto a noite durar, morreu um, nasce outro. |
+| 🌙 | **Uma invasao a cada 3 dias**, sem numero fixo de mobs: enquanto a noite durar, morreu um, nasce outro. |
 | 📈 | **Dificuldade que cresce de verdade** — mais mobs vivos, mais vida, mais dano, melhor equipamento. |
 | 🏹 | **Torreta de flechas** automatica, com 5 niveis de material. |
 | 📚 | **9 modulos de torreta** para personalizar atributos — mas so 2 por torreta. |
 | 🧠 | **IA de cerco**: minerar, explodir, escalar, construir ponte, arrombar porta, atear fogo. |
 | 🛡️ | **Emparedar o Nexus funciona** — cobertura de verdade bloqueia o dano. |
-| 🕐 | **3 dias de carencia** antes da primeira invasao, com aviso na tela. |
+| 🕐 | **Contador de dias** na tela: dias vivo, invasoes sobrevividas e quantos dias faltam para a proxima. |
+| 💠 | **Nexus reparavel** com diamante, nos dias de paz entre duas invasoes. |
 | 🧹 | **O terreno volta ao normal** ao amanhecer: o entulho que a horda construiu some. |
 | 💎 | **Saque** espalhado em volta do Nexus a cada noite sobrevivida. |
-| ⚙️ | **64 opcoes de configuracao** — da vida do Nexus a cada chance de habilidade. |
+| 💀 | **Modo aposta total** (opcional, desligado de fabrica): a derrota apaga a pasta do mundo. |
+| ⚙️ | **68 opcoes de configuracao** — da vida do Nexus a cada chance de habilidade. |
 
 ---
 
@@ -101,19 +100,22 @@ Serve tanto para **um jogador** quanto para **servidor dedicado**.
 <table>
 <tr><td>
 
-### 💀 O mod apaga o seu save
+### 💀 O modo que apaga o seu save
 
-Quando o Nexus cai, o mod desconecta todos os jogadores, desliga o servidor e
-**apaga a pasta do mundo**. E o game over do desafio, e e **irreversivel**.
+O mod tem um modo em que a derrota **apaga a pasta do mundo**: o Nexus cai,
+todos os jogadores sao desconectados, o servidor desliga e o save some. E
+**irreversivel** — nao vai para a lixeira, nao da para desfazer.
 
-Para ficar so com a mensagem de derrota, sem perder o mundo, edite
+**Ele vem desligado.** Por padrao a derrota so mostra a mensagem e encerra a
+campanha; o seu mundo continua ali. Para ligar a aposta de verdade, edite
 `config/defendtheblock.json`:
 
 ```json
-{ "deleteWorldOnNexusDestroyed": false }
+{ "deleteWorldOnNexusDestroyed": true }
 ```
 
-**Teste o mod num mundo descartavel antes de comecar pra valer.**
+Se voce ligar: **faca isso num mundo que voce aceita perder.** O mod nao
+pergunta de novo na hora.
 
 </td></tr>
 </table>
@@ -139,8 +141,8 @@ diamante e um olho do ender. Nao tenha pressa — o proximo passo e definitivo.
 
 **Escolha o lugar com cuidado e coloque o Nexus.** Depois disso ele nao sai
 mais. Prefira terreno plano, com espaco em volta para construir. Lembre que a
-area a 1 chunk de distancia fica **livre de spawn natural** — o seu quintal e
-seguro por padrao.
+area a menos de 4 chunks de distancia fica **livre de spawn de mob agressivo**
+— o seu quintal e seguro por padrao.
 
 </td></tr>
 <tr><td><h3 align="center">3</h3></td><td>
@@ -171,9 +173,6 @@ some sozinho. A proxima noite vem com mais mobs, mais duros e melhor armados.
 </td></tr>
 </table>
 
-> 🖼️ **`docs/images/primeira-noite.png`** — captura da primeira invasao chegando:
-> a horda vista de cima do muro, com o HUD visivel no canto.
-
 ---
 
 ## 🏗️ O que voce constroi
@@ -200,12 +199,7 @@ O D O      E = Olho do Ender
   dele.
 - **400 de vida** por padrao. Chegou a zero, acabou.
 
-> 🖼️ **`docs/images/nexus.png`** — o Nexus colocado, com as particulas de
-> ativacao, e o HUD mostrando a barra de vida cheia.
-
 ### 🏹 Torreta de Flechas
-
-![Textura da torreta](docs/images/textura_torreta.png)
 
 ```
  C         C = Besta
@@ -254,12 +248,6 @@ vira artilharia. Torretas **nao acertam umas as outras**, e uma torreta na
 frente da outra **bloqueia a linha de tiro** — destrua a da frente e o tiro
 volta a passar.
 
-> 🖼️ **`docs/images/torreta-niveis.png`** — as cinco torretas lado a lado,
-> mostrando a diferenca de textura por nivel.
-
-> 🖼️ **`docs/images/aba-torreta.png`** — captura da aba de estatisticas aberta,
-> com vida, municao, dano/alcance/recarga e modulos instalados.
-
 ### 📚 Modulos da torreta
 
 O **nivel** sobe tudo junto, entao nao permite escolha: duas torretas de
@@ -299,9 +287,6 @@ Detalhes que valem saber:
 - 💾 **O livro so e consumido quando algo muda.** Recusa por slot cheio ou grau
   maximo devolve o item.
 - ⚡ **Cadencia soma com Carga Rapida**, nao substitui.
-
-> 🖼️ **`docs/images/modulos.png`** — os nove livros de modulo lado a lado na aba
-> do criativo, mostrando as cores distintas de cada um.
 
 ### 🔮 Totem de Reuniao
 
@@ -367,30 +352,61 @@ entrando aos poucos; e reforcos do **Nether** — cubo de magma, esqueleto withe
 blaze, zumbi pigmeu, bruto piglin, hoglin e ghast. Enderman fica de fora de
 proposito.
 
-> 🖼️ **`docs/images/horda.png`** — a horda de uma noite avancada chegando em
-> massa, mostrando a densidade de mobs no teto alto.
+### 🕐 O ciclo de 3 dias
 
-### 🕐 Os 3 dias de carencia
+Colocar o Nexus **nao** joga uma invasao na sua cabeca naquela mesma noite: voce
+tem 3 dias de mundo para se preparar (`gracePeriodDays`). E dai em diante o
+ritmo e o mesmo — **uma invasao a cada 3 dias** (`daysBetweenWaves`), com duas
+noites tranquilas entre elas para reconstruir, minerar e reparar.
 
-Colocar o Nexus **nao** joga uma invasao na sua cabeca naquela mesma noite. Voce
-tem 3 dias de mundo para se preparar. A cada amanhecer aparece um aviso na tela
-com quantos dias faltam, e no dia da estreia o aviso diz que a invasao e naquela
-noite — com direito a trompa de raide.
+A cada amanhecer aparece um aviso na tela com quantos dias faltam, e no dia da
+invasao o aviso diz que ela e naquela noite — com direito a trompa de raide. O
+painel lateral mostra a mesma contagem o tempo todo, junto com **quantos dias
+voce esta vivo** e **quantas invasoes ja sobreviveu**.
+
+As datas saem de uma **grade** ancorada no primeiro dia liberado, nao de "a
+ultima invasao mais 3 dias". A diferenca aparece quando uma noite passa em
+branco — servidor desligado, Nexus colocado de madrugada: a sequencia nao
+escorrega, as proximas datas continuam de 3 em 3 a partir da ancora.
 
 O dia ja anunciado fica salvo, entao reconectar ou reiniciar o servidor nao
 repete a mensagem.
+
+### 💠 Reparar o Nexus
+
+**Diamante na mao, clique no Nexus.** Cada diamante devolve 20 de vida
+(`nexusRepairPerDiamond`), uma unidade por clique — do zero ao cheio sao 20
+diamantes. O saque de cada noite sobrevivida ajuda a pagar a conta.
+
+So funciona **entre** invasoes. No meio do cerco o reparo esta desligado por
+padrao (`nexusRepairDuringInvasion`), porque a horda tira 3 de vida por golpe e
+um unico diamante devolve 20: com reparo durante a noite, quem tem diamante
+guardado tem um Nexus imortal. E por isso que os dias de paz existem.
 
 ### 🏡 O quintal seguro e o anel de invasao
 
 Sao duas regioes concentricas em volta do Nexus, com regras diferentes:
 
-- **Zona livre de spawn** — o chunk do Nexus **mais todos os adjacentes** (3x3
-  por padrao). **Nenhum mob hostil nasce ali**, nem a invasao nem o spawn
-  natural do vanilla. O que aparecer perto do Nexus veio marchando de fora.
-  Isso **nao afeta** jogadores nem mobs pacificos — animais nascem normalmente.
-- **Anel de invasao** — uma coroa circular que comeca onde o quadrado seguro
-  termina e se estende por 3 chunks. Com os padroes, os invasores nascem entre
-  o chunk 2 e o chunk 4 a partir do Nexus.
+- **Zona livre de spawn** — tudo a menos de **4 chunks** do Nexus
+  (`minSpawnChunkDistance`), medido **em 3D**: uma esfera de 64 blocos de raio.
+  **Nenhum mob agressivo nasce ali**, nem a invasao nem o spawn natural da
+  noite. O que aparecer perto do Nexus veio marchando de fora. Isso **nao
+  afeta** jogadores nem mobs pacificos — animais nascem normalmente. Fora da
+  esfera o spawn natural volta ao normal do vanilla.
+
+  Ser 3D importa: a protecao **tem fim na vertical**. Uma caverna 80 blocos
+  abaixo da base continua sendo lugar de mob, porque estar 80 blocos embaixo do
+  Nexus e estar mais longe dele do que o campo aberto a 4 chunks. Se fosse uma
+  coluna de altura infinita, uma base enterrada esterilizaria o mundo inteiro
+  abaixo dela.
+- **Anel de invasao** — uma coroa circular que comeca exatamente na distancia
+  minima e se estende por 3 chunks. Com os padroes, os invasores nascem entre
+  o chunk 4 e o chunk 6 a partir do Nexus, e marcham de la ate o bloco.
+
+> [!NOTE]
+> O anel inteiro fica **sempre carregado** (veja `forcedChunkRadius`): se ele
+> ficasse fora da area carregada, a onda nasceria vazia sempre que voce se
+> afastasse. Por isso o raio carregado nunca e menor que a borda do anel.
 
 ### 🧠 Eles nao sao burros
 
@@ -406,18 +422,28 @@ Alem disso, alguns invasores tem habilidades que mudam o jogo:
 | Todos, exceto creeper | 🚪 **Arrombam portas fechadas** em vez de so abri-las | 100% |
 | 🕷️ Aranha | Escala parede e **cospe teia** que prende o alvo | 25% |
 | 💥 Creeper | **Se explode no obstaculo** que trava a horda, com pavio de 3s. **Nao danifica o Nexus** | 100% |
-| 🧟 Zumbi | ⛏️ **Picareta**: cava a parede que atrapalha | 18% |
-| 🧟 Zumbi | 🪜 **Escadas**: monta uma coluna de escadas no obstaculo | 16% |
-| 🧟 Zumbi | 🧱 **Construtor**: ergue caminho/pilar ate o Nexus, bem mais rapido que um invasor comum | 12% |
-| 🧟 Zumbi | 🔥 **Isqueiro**: ateia fogo em obstaculo de madeira em vez de quebra-lo | 10% |
+| 🧟 Zumbi | ⛏️🔥 **Sapador**: abre passagem escolhendo a ferramenta pelo material — isqueiro na madeira, picareta no resto. E o **unico** que cava **tunel** descendente para alcancar um Nexus enterrado | 28% |
+| 🧟 Zumbi | 🪜 **Construtor**: o **unico** invasor que coloca bloco. Monta escalada rente a um muro alto e ergue rampa ate um Nexus suspenso, sempre com escada nos lados livres | 28% |
 | 🧟 Zumbi | 💣 **TNT**: **arremessa** uma unica TNT em arco, como um projetil | 7% |
 
-Cada zumbi recebe **no maximo uma** dessas habilidades. Quando o **Nexus esta
-suspenso no ar**, as chances de zumbi com escadas e de construtor sao
-multiplicadas por 2.5 — sao justamente as duas que resolvem esse cenario.
+Cada zumbi recebe **no maximo uma** dessas habilidades. **Nenhum outro invasor
+coloca bloco ou escada** — quem nao e construtor so sabe *subir* o que ja
+existe, entao matar o construtor fecha a passagem que ele estava abrindo.
 
-> 🖼️ **`docs/images/habilidades.png`** — colagem mostrando um zumbi minerando a
-> parede, outro montando escada e um creeper prestes a explodir num obstaculo.
+A horda se adapta ao formato da sua base, e **as duas adaptacoes sao espelhos**:
+
+- **Nexus suspenso no ar** (torre, plataforma) — a chance de construtor e
+  multiplicada por 2.5. Ele ergue a rampa, sempre com escada nos lados livres,
+  e o resto da horda sobe por ela.
+- **Nexus enterrado** (porao, bunker) — a chance de sapador e multiplicada por
+  2.5. A invasao sempre nasce na superficie, entao ele cava uma **escada
+  descendente** de 1 de largura e 2 de altura rumo ao bloco, e o resto da horda
+  desce por ela. Nao e um poco: poco a horda nao desce nem sobe. O tunel para
+  em liquido e em bloco duro demais para a picareta (obsidiana), e tem teto de
+  128 blocos removidos.
+
+Nos dois casos abrir caminho e privilegio de **um** mob, nao da horda: matar
+quem estava trabalhando fecha a passagem.
 
 ### 🛡️ Emparedar o Nexus funciona
 
@@ -470,9 +496,6 @@ Um painel no canto superior direito acompanha a campanha: invasoes sobrevividas,
 invasao atual, mobs vivos e nascidos na noite, multiplicador e a barra de vida
 do Nexus.
 
-> 🖼️ **`docs/images/hud.png`** — recorte do canto superior direito com o painel
-> durante uma invasao ativa.
-
 | Comando | Nivel | O que faz |
 |---|---|---|
 | `/dtb status` | todos | Estado da campanha |
@@ -480,6 +503,9 @@ do Nexus.
 | `/dtb forcewave` | 2 | Comeca a proxima invasao agora — otimo para testar |
 | `/dtb stopwave` | 2 | Cancela a invasao atual |
 | `/dtb removenexus` | 2 | Remove o Nexus **sem apagar o mundo** |
+| `/dtb setwave <n>` | 2 | Move a campanha para a invasao `n` (dificuldade acompanha) |
+| `/dtb spawnwave <mob>` | 2 | Onda de debug com um tipo so. `reset` volta ao normal |
+| `/dtb healnexus [n]` | 2 | Cura o Nexus em `n` (sem argumento, enche) |
 
 ---
 
@@ -494,11 +520,13 @@ JSON simples: edite, salve e reinicie o servidor/mundo.
 | Chave | Padrao | O que faz |
 |---|---|---|
 | `nexusMaxHealth` | `400` | Vida do Nexus |
+| `nexusRepairPerDiamond` | `20` | Vida devolvida por diamante usado no Nexus. `0` desliga o reparo |
+| `nexusRepairDuringInvasion` | `false` | Permite reparar o Nexus durante a invasao |
 | `nexusDamagePerHit` | `3` | Dano por golpe de mob |
 | `nexusHitCooldown` | `20` | Ticks entre dois golpes do mesmo mob (20 = 1s) |
-| `deleteWorldOnNexusDestroyed` | `true` | **Apaga o mundo na derrota.** Ponha `false` para so mostrar a mensagem |
+| `deleteWorldOnNexusDestroyed` | `false` | **Apaga o mundo na derrota.** Ponha `true` para a aposta de verdade — e irreversivel |
 | `keepNexusChunksLoaded` | `true` | Mantem os chunks do Nexus carregados (a invasao roda offline) |
-| `forcedChunkRadius` | `4` | Raio carregado, em chunks (9x9) |
+| `forcedChunkRadius` | `6` | Raio carregado, em chunks (13x13). Nunca menor que a borda do anel de invasao |
 
 </details>
 
@@ -508,6 +536,7 @@ JSON simples: edite, salve e reinicie o servidor/mundo.
 | Chave | Padrao | O que faz |
 |---|---|---|
 | `gracePeriodDays` | `3` | Dias de carencia antes da primeira invasao. `0` desliga |
+| `daysBetweenWaves` | `3` | Dias entre uma invasao e a seguinte. `1` = toda noite |
 | `mobMultiplier` | `1.0` | Multiplicador global do ritmo de spawn |
 | `baseSpawnInterval` | `140` | Ticks entre lotes de spawn na invasao 1 |
 | `spawnIntervalStepPerWave` | `6` | Quanto o intervalo encolhe por invasao |
@@ -540,9 +569,9 @@ JSON simples: edite, salve e reinicie o servidor/mundo.
 
 | Chave | Padrao | O que faz |
 |---|---|---|
-| `noSpawnChunkRadius` | `1` | Raio (chunks) do quadrado livre de spawn. `1` = o 3x3 |
-| `spawnRingChunks` | `3` | Largura (chunks) do anel circular onde a invasao nasce |
-| `attractionChunkRadius` | `4` | Raio de recrutamento de mobs que nasceram sozinhos |
+| `minSpawnChunkDistance` | `4` | Distancia minima para um mob agressivo nascer, em chunks, medida em 3D. `4` = esfera de 64 blocos |
+| `spawnRingChunks` | `3` | Largura (chunks) do anel circular onde a invasao nasce (chunks 4 a 6) |
+| `attractionChunkRadius` | `6` | Raio de recrutamento de mobs que nasceram sozinhos |
 
 </details>
 
@@ -555,13 +584,14 @@ JSON simples: edite, salve e reinicie o servidor/mundo.
 | `creeperObstacleFuseTicks` | `60` | Pavio do creeper apos encostar no obstaculo (3s) |
 | `creeperBreachTimeoutTicks` | `100` | Tempo tentando **chegar** ao obstaculo antes de acender assim mesmo |
 | `spiderWebChance` | `0.25` | Chance de aranha com teia |
-| `zombiePickaxeChance` | `0.18` | Chance de zumbi mineiro |
-| `zombieLadderChance` | `0.16` | Chance de zumbi carpinteiro |
-| `zombieBuilderChance` | `0.12` | Chance de zumbi construtor |
-| `zombieFireStarterChance` | `0.10` | Chance de zumbi com isqueiro |
+| `zombiePickaxeChance` | `0.28` | Chance de zumbi sapador (cava e queima) |
+| `zombieLadderChance` | `0.28` | Chance de zumbi construtor (o unico que coloca bloco) |
 | `zombieTntChance` | `0.07` | Chance de zumbi bombardeiro |
-| `elevatedNexusBuilderBonus` | `2.5` | Multiplicador de escada/construtor com o Nexus suspenso |
+| `elevatedNexusBuilderBonus` | `2.5` | Multiplicador do construtor com o Nexus suspenso |
+| `buriedNexusMinerBonus` | `2.5` | Multiplicador do sapador com o Nexus enterrado |
 | `invadersCanBridge` | `true` | Mobs constroem caminho de blocos quando o Nexus esta elevado |
+| `invadersCanTunnel` | `true` | O sapador cava um tunel descendente quando o Nexus esta enterrado |
+| `tunnelTicksPerBlock` | `8` | Ritmo do tunel, em ticks por bloco removido |
 | `maxMineHardness` | `30.0` | Dureza maxima de bloco que um invasor consegue minerar |
 | `mineTicksPerHardness` | `14` | Ritmo de mineracao (maior = mais lento) |
 | `doorBreakTicksPerHardness` | `10` | Ritmo de arrombamento de portas |
@@ -637,9 +667,9 @@ real de qualquer um e "valor × grau maximo", nao a soma de todos.
 
 ### 💡 Receitas de configuracao
 
-**"Quero jogar sem risco de perder o mundo"**
+**"Quero a aposta de verdade: perdeu o Nexus, perdeu o mundo"**
 ```json
-{ "deleteWorldOnNexusDestroyed": false }
+{ "deleteWorldOnNexusDestroyed": true }
 ```
 
 **"O servidor nao aguenta as noites altas"**
@@ -686,6 +716,7 @@ pip install pillow                          # so para os dois primeiros
 python3 tools/generate_textures.py          # texturas do bloco, itens e torreta
 python3 tools/generate_showcase.py          # imagens de vitrine desta documentacao
 python3 tools/generate_turret_modules.py    # livros de modulo (sem dependencia externa)
+python3 tools/generate_logo.py              # logo 400x400 da pagina do CurseForge
 ```
 
 O ultimo faz mais que textura: a partir de **uma tabela so**, ele escreve a
@@ -706,6 +737,8 @@ tools/                        geradores de textura
 docs/images/                  imagens desta documentacao
 docs/DESENVOLVIMENTO.md       diario tecnico e status de verificacao
 docs/DEVELOPMENT.md           o mesmo diario, em ingles
+docs/CURSEFORGE.md            texto da pagina do projeto no CurseForge
+docs/curseforge/logo.png      logo 400x400 da pagina, gerado por script
 ```
 
 Cada sub-projeto compila `common/` junto com o seu proprio pacote
