@@ -32,6 +32,7 @@
   "message.defendtheblock.wave_cleared": "Invasao %s repelida. O Nexus resiste com %s de vida.",
   "message.defendtheblock.nexus_destroyed": "O Nexus foi destruido.",
   "message.defendtheblock.world_deleting": "O mundo esta sendo apagado...",
+  "message.defendtheblock.campaign_over": "A campanha acabou. O seu mundo continua de pe.",
   "message.defendtheblock.totem_no_nexus": "Ainda nao existe um Nexus neste mundo.",
   "message.defendtheblock.totem_teleport": "O Totem de Reuniao puxa todos ate o Nexus.",
   "message.defendtheblock.totem_cooldown": "O totem ainda esta recarregando (%ss).",

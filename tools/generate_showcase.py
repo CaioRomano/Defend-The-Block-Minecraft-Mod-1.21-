@@ -74,15 +74,6 @@ def main():
     sheet(entries).save(path)
     print("->", os.path.relpath(path, ROOT))
 
-    tier_names = ["Madeira", "Ferro", "Ouro", "Diamante", "Esmeralda"]
-    tier_entries = [
-        (load("entity", f"arrow_turret_{tier}.png"), tier_names[tier])
-        for tier in range(len(tier_names))
-    ]
-    path = os.path.join(OUT, "textura_torreta.png")
-    sheet(tier_entries, columns=5).save(path)
-    print("->", os.path.relpath(path, ROOT))
-
 
 if __name__ == "__main__":
     main()

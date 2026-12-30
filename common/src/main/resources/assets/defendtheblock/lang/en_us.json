@@ -32,6 +32,7 @@
   "message.defendtheblock.wave_cleared": "Invasion %s repelled. The Nexus holds at %s HP.",
   "message.defendtheblock.nexus_destroyed": "The Nexus has fallen.",
   "message.defendtheblock.world_deleting": "The world is being deleted...",
+  "message.defendtheblock.campaign_over": "The campaign is over. Your world is still standing.",
   "message.defendtheblock.totem_no_nexus": "There is no Nexus in this world yet.",
   "message.defendtheblock.totem_teleport": "The Gathering Totem pulls everyone to the Nexus.",
   "message.defendtheblock.totem_cooldown": "The totem is still recharging (%ss).",

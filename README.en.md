@@ -13,9 +13,6 @@
 
 </div>
 
-> 🖼️ **`docs/images/hero.png`** — cover image: the Nexus glowing at the centre of
-> a base ringed with turrets, the horde closing in at night. Landscape, ~1280x480.
-
 ---
 
 ## 📖 Table of contents
@@ -44,9 +41,9 @@ you built, and **bridge** across gaps if you hide the Nexus up high.
 The days are yours to prepare: raise walls, dig moats, place automatic
 **arrow turrets** and customise them. The nights are yours to hold the line.
 
-If the Nexus falls, **the mod deletes the world folder**. There is no second
-chance — though you can turn that off in the config and keep just the defeat
-message.
+If the Nexus falls, the campaign ends and defeat shows on screen. And, if you
+want the real wager, there is a mode where the mod **deletes the world folder**
+— off by default, switched on deliberately by those who are up for it.
 
 ### ✨ What it offers
 
@@ -63,7 +60,8 @@ message.
 | 💠 | **A repairable Nexus** — diamonds, during the peaceful days between invasions. |
 | 🧹 | **The terrain resets at dawn**: everything the horde built is cleaned up. |
 | 💎 | **Loot** scattered around the Nexus for every night survived. |
-| ⚙️ | **62 configuration options** — from Nexus health to every ability chance. |
+| 💀 | **All-in mode** (optional, off by default): defeat deletes the world folder. |
+| ⚙️ | **68 configuration options** — from Nexus health to every ability chance. |
 
 ---
 
@@ -101,20 +99,22 @@ Works for **single player** and **dedicated servers** alike.
 <table>
 <tr><td>
 
-### 💀 This mod deletes your save
+### 💀 The mode that deletes your save
 
-When the Nexus falls, the mod kicks every player, shuts the server down and
-**deletes the world folder**. That is the challenge's game over, and it is
-**irreversible**.
+The mod has a mode where defeat **deletes the world folder**: the Nexus falls,
+every player is kicked, the server shuts down and the save is gone. It is
+**irreversible** — no recycle bin, no undo.
 
-To keep just the defeat message without losing the world, edit
+**It ships turned off.** By default, defeat only shows the message and ends the
+campaign; your world stays put. To switch the real wager on, edit
 `config/defendtheblock.json`:
 
 ```json
-{ "deleteWorldOnNexusDestroyed": false }
+{ "deleteWorldOnNexusDestroyed": true }
 ```
 
-**Try the mod on a throwaway world before committing to a real one.**
+If you do switch it on: **do it on a world you accept losing.** The mod will not
+ask again when the moment comes.
 
 </td></tr>
 </table>
@@ -171,9 +171,6 @@ itself up. The next night brings more mobs, tougher and better armed.
 </td></tr>
 </table>
 
-> 🖼️ **`docs/images/primeira-noite.png`** — the first invasion arriving: the
-> horde seen from atop the wall, HUD visible in the corner.
-
 ---
 
 ## 🏗️ What you build
@@ -200,12 +197,7 @@ O D O      E = Eye of Ender
   take its health down.
 - **400 health** by default. Reach zero and it is over.
 
-> 🖼️ **`docs/images/nexus.png`** — the Nexus just placed, with its activation
-> particles and the HUD showing a full health bar.
-
 ### 🏹 Arrow Turret
-
-![Turret texture](docs/images/textura_torreta.png)
 
 ```
  C         C = Crossbow
@@ -255,12 +247,6 @@ one is artillery. Turrets **never hit each other**, and a turret standing in
 front of another **blocks its line of fire** — destroy the one in front and the
 shot goes through again.
 
-> 🖼️ **`docs/images/torreta-niveis.png`** — the five turrets side by side,
-> showing the texture difference per tier.
-
-> 🖼️ **`docs/images/aba-torreta.png`** — the stats screen open, with health,
-> ammo, damage/range/reload and installed modules.
-
 ### 📚 Turret modules
 
 **Tier** raises everything at once, so it offers no choice: two emerald turrets
@@ -300,9 +286,6 @@ Details worth knowing:
 - 💾 **The book is only consumed when something changes.** Refusal for a full
   slot or a maxed grade returns the item.
 - ⚡ **Rate of Fire stacks with Quick Charge**, it does not replace it.
-
-> 🖼️ **`docs/images/modulos.png`** — the nine module books side by side in the
-> creative tab, showing their distinct colours.
 
 ### 🔮 Gathering Totem
 
@@ -366,9 +349,6 @@ husk, stray, cave spider, witch, zombie villager, drowned and vindicator phasing
 in later; plus **Nether** reinforcements — magma cube, wither skeleton, blaze,
 zombified piglin, piglin brute, hoglin and ghast. Endermen are deliberately left
 out.
-
-> 🖼️ **`docs/images/horda.png`** — a late-game night arriving in force, showing
-> the mob density at the high cap.
 
 ### 🕐 The 3-day cycle
 
@@ -464,9 +444,6 @@ each other**:
 In both cases opening a way is the privilege of **one** mob, not of the horde:
 killing whoever was working closes the passage.
 
-> 🖼️ **`docs/images/habilidades.png`** — a collage showing a zombie mining the
-> wall, another building a ladder and a creeper about to blow up an obstacle.
-
 ### 🛡️ Walling in the Nexus works
 
 Being near the Nexus is not enough to hit it: there has to be a **clear line** to
@@ -516,9 +493,6 @@ Since invaders **do not drop items** by default, this is the night's reward.
 A panel in the top-right corner tracks the campaign: invasions survived, current
 invasion, mobs alive and spawned tonight, multiplier, and the Nexus health bar.
 
-> 🖼️ **`docs/images/hud.png`** — a crop of the top-right corner with the panel
-> during an active invasion.
-
 | Command | Level | What it does |
 |---|---|---|
 | `/dtb status` | everyone | Campaign state |
@@ -547,7 +521,7 @@ is plain JSON: edit, save and restart the world/server.
 | `nexusRepairDuringInvasion` | `false` | Allows repairing the Nexus during an invasion |
 | `nexusDamagePerHit` | `3` | Damage per mob hit |
 | `nexusHitCooldown` | `20` | Ticks between two hits from the same mob (20 = 1s) |
-| `deleteWorldOnNexusDestroyed` | `true` | **Deletes the world on defeat.** Set `false` to only show the message |
+| `deleteWorldOnNexusDestroyed` | `false` | **Deletes the world on defeat.** Set `true` for the real wager — it is irreversible |
 | `keepNexusChunksLoaded` | `true` | Keeps the Nexus chunks loaded (invasions run offline) |
 | `forcedChunkRadius` | `6` | Loaded radius, in chunks (13x13). Never smaller than the invasion ring's edge |
 
@@ -690,9 +664,9 @@ real ceiling for any one of them is "value × max grade", not the sum of all.
 
 ### 💡 Config recipes
 
-**"I want to play without risking my world"**
+**"I want the real wager: lose the Nexus, lose the world"**
 ```json
-{ "deleteWorldOnNexusDestroyed": false }
+{ "deleteWorldOnNexusDestroyed": true }
 ```
 
 **"My server cannot handle the late nights"**

@@ -52,10 +52,19 @@ public final class DtbConfig {
     /**
      * Apaga a pasta do mundo quando o Nexus e destruido.
      *
-     * <p><b>ATENCAO:</b> isso remove o save permanentemente. Coloque em
-     * {@code false} se voce so quer a mensagem de derrota.
+     * <p><b>ATENCAO:</b> isso remove o save permanentemente, sem desfazer.
+     * Por isso o padrao e {@code false}: a derrota mostra a mensagem, encerra a
+     * campanha e deixa o mundo de pe. Quem quer a aposta de verdade — o save
+     * inteiro na linha — liga em {@code true} de proposito, sabendo o que isso
+     * significa.
+     *
+     * <p>O padrao ja foi {@code true}. Mudou porque um mod publico nao pode
+     * apagar o save de quem so queria experimentar o modo de ondas: o custo de
+     * errar e grande demais para ser o comportamento que vem de fabrica. Um
+     * save antigo com {@code true} gravado no json <b>continua apagando</b> —
+     * a troca vale para config nova.
      */
-    public boolean deleteWorldOnNexusDestroyed = true;
+    public boolean deleteWorldOnNexusDestroyed = false;
     /**
      * Mantem os chunks em volta do Nexus sempre carregados, mesmo sem nenhum
      * jogador por perto (usa o forceload do proprio Minecraft).

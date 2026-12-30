@@ -13,10 +13,6 @@
 
 </div>
 
-> 🖼️ **`docs/images/hero.png`** — imagem de capa: o Nexus brilhando no centro de
-> uma base cercada de torretas, com a horda chegando ao fundo durante a noite.
-> Formato paisagem, ~1280x480.
-
 ---
 
 ## 📖 Indice
@@ -46,8 +42,9 @@ Voce tem os dias para se preparar: erguer muros, cavar fossos, posicionar
 **torretas de flechas** automaticas e personaliza-las. E tem as noites para
 segurar a linha.
 
-Se o Nexus cair, **o mod apaga a pasta do mundo**. Nao ha segunda chance —
-embora isso seja desligavel na config, se voce preferir so a mensagem de derrota.
+Se o Nexus cair, a campanha acaba e a derrota aparece na tela. E, se voce
+quiser a aposta de verdade, existe um modo em que o mod **apaga a pasta do
+mundo** — desligado por padrao, ligado de proposito por quem topa.
 
 ### ✨ O que ele oferece
 
@@ -64,7 +61,8 @@ embora isso seja desligavel na config, se voce preferir so a mensagem de derrota
 | 💠 | **Nexus reparavel** com diamante, nos dias de paz entre duas invasoes. |
 | 🧹 | **O terreno volta ao normal** ao amanhecer: o entulho que a horda construiu some. |
 | 💎 | **Saque** espalhado em volta do Nexus a cada noite sobrevivida. |
-| ⚙️ | **62 opcoes de configuracao** — da vida do Nexus a cada chance de habilidade. |
+| 💀 | **Modo aposta total** (opcional, desligado de fabrica): a derrota apaga a pasta do mundo. |
+| ⚙️ | **68 opcoes de configuracao** — da vida do Nexus a cada chance de habilidade. |
 
 ---
 
@@ -102,19 +100,22 @@ Serve tanto para **um jogador** quanto para **servidor dedicado**.
 <table>
 <tr><td>
 
-### 💀 O mod apaga o seu save
+### 💀 O modo que apaga o seu save
 
-Quando o Nexus cai, o mod desconecta todos os jogadores, desliga o servidor e
-**apaga a pasta do mundo**. E o game over do desafio, e e **irreversivel**.
+O mod tem um modo em que a derrota **apaga a pasta do mundo**: o Nexus cai,
+todos os jogadores sao desconectados, o servidor desliga e o save some. E
+**irreversivel** — nao vai para a lixeira, nao da para desfazer.
 
-Para ficar so com a mensagem de derrota, sem perder o mundo, edite
+**Ele vem desligado.** Por padrao a derrota so mostra a mensagem e encerra a
+campanha; o seu mundo continua ali. Para ligar a aposta de verdade, edite
 `config/defendtheblock.json`:
 
 ```json
-{ "deleteWorldOnNexusDestroyed": false }
+{ "deleteWorldOnNexusDestroyed": true }
 ```
 
-**Teste o mod num mundo descartavel antes de comecar pra valer.**
+Se voce ligar: **faca isso num mundo que voce aceita perder.** O mod nao
+pergunta de novo na hora.
 
 </td></tr>
 </table>
@@ -172,9 +173,6 @@ some sozinho. A proxima noite vem com mais mobs, mais duros e melhor armados.
 </td></tr>
 </table>
 
-> 🖼️ **`docs/images/primeira-noite.png`** — captura da primeira invasao chegando:
-> a horda vista de cima do muro, com o HUD visivel no canto.
-
 ---
 
 ## 🏗️ O que voce constroi
@@ -201,12 +199,7 @@ O D O      E = Olho do Ender
   dele.
 - **400 de vida** por padrao. Chegou a zero, acabou.
 
-> 🖼️ **`docs/images/nexus.png`** — o Nexus colocado, com as particulas de
-> ativacao, e o HUD mostrando a barra de vida cheia.
-
 ### 🏹 Torreta de Flechas
-
-![Textura da torreta](docs/images/textura_torreta.png)
 
 ```
  C         C = Besta
@@ -255,12 +248,6 @@ vira artilharia. Torretas **nao acertam umas as outras**, e uma torreta na
 frente da outra **bloqueia a linha de tiro** — destrua a da frente e o tiro
 volta a passar.
 
-> 🖼️ **`docs/images/torreta-niveis.png`** — as cinco torretas lado a lado,
-> mostrando a diferenca de textura por nivel.
-
-> 🖼️ **`docs/images/aba-torreta.png`** — captura da aba de estatisticas aberta,
-> com vida, municao, dano/alcance/recarga e modulos instalados.
-
 ### 📚 Modulos da torreta
 
 O **nivel** sobe tudo junto, entao nao permite escolha: duas torretas de
@@ -300,9 +287,6 @@ Detalhes que valem saber:
 - 💾 **O livro so e consumido quando algo muda.** Recusa por slot cheio ou grau
   maximo devolve o item.
 - ⚡ **Cadencia soma com Carga Rapida**, nao substitui.
-
-> 🖼️ **`docs/images/modulos.png`** — os nove livros de modulo lado a lado na aba
-> do criativo, mostrando as cores distintas de cada um.
 
 ### 🔮 Totem de Reuniao
 
@@ -367,9 +351,6 @@ husk, stray, aranha da caverna, bruxa, zumbi aldeao, afogado e vindicator
 entrando aos poucos; e reforcos do **Nether** — cubo de magma, esqueleto wither,
 blaze, zumbi pigmeu, bruto piglin, hoglin e ghast. Enderman fica de fora de
 proposito.
-
-> 🖼️ **`docs/images/horda.png`** — a horda de uma noite avancada chegando em
-> massa, mostrando a densidade de mobs no teto alto.
 
 ### 🕐 O ciclo de 3 dias
 
@@ -464,9 +445,6 @@ A horda se adapta ao formato da sua base, e **as duas adaptacoes sao espelhos**:
 Nos dois casos abrir caminho e privilegio de **um** mob, nao da horda: matar
 quem estava trabalhando fecha a passagem.
 
-> 🖼️ **`docs/images/habilidades.png`** — colagem mostrando um zumbi minerando a
-> parede, outro montando escada e um creeper prestes a explodir num obstaculo.
-
 ### 🛡️ Emparedar o Nexus funciona
 
 Nao basta estar perto do Nexus para bate-lo: precisa haver **linha limpa** ate o
@@ -518,9 +496,6 @@ Um painel no canto superior direito acompanha a campanha: invasoes sobrevividas,
 invasao atual, mobs vivos e nascidos na noite, multiplicador e a barra de vida
 do Nexus.
 
-> 🖼️ **`docs/images/hud.png`** — recorte do canto superior direito com o painel
-> durante uma invasao ativa.
-
 | Comando | Nivel | O que faz |
 |---|---|---|
 | `/dtb status` | todos | Estado da campanha |
@@ -549,7 +524,7 @@ JSON simples: edite, salve e reinicie o servidor/mundo.
 | `nexusRepairDuringInvasion` | `false` | Permite reparar o Nexus durante a invasao |
 | `nexusDamagePerHit` | `3` | Dano por golpe de mob |
 | `nexusHitCooldown` | `20` | Ticks entre dois golpes do mesmo mob (20 = 1s) |
-| `deleteWorldOnNexusDestroyed` | `true` | **Apaga o mundo na derrota.** Ponha `false` para so mostrar a mensagem |
+| `deleteWorldOnNexusDestroyed` | `false` | **Apaga o mundo na derrota.** Ponha `true` para a aposta de verdade — e irreversivel |
 | `keepNexusChunksLoaded` | `true` | Mantem os chunks do Nexus carregados (a invasao roda offline) |
 | `forcedChunkRadius` | `6` | Raio carregado, em chunks (13x13). Nunca menor que a borda do anel de invasao |
 
@@ -692,9 +667,9 @@ real de qualquer um e "valor × grau maximo", nao a soma de todos.
 
 ### 💡 Receitas de configuracao
 
-**"Quero jogar sem risco de perder o mundo"**
+**"Quero a aposta de verdade: perdeu o Nexus, perdeu o mundo"**
 ```json
-{ "deleteWorldOnNexusDestroyed": false }
+{ "deleteWorldOnNexusDestroyed": true }
 ```
 
 **"O servidor nao aguenta as noites altas"**
