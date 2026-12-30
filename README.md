@@ -716,6 +716,7 @@ pip install pillow                          # so para os dois primeiros
 python3 tools/generate_textures.py          # texturas do bloco, itens e torreta
 python3 tools/generate_showcase.py          # imagens de vitrine desta documentacao
 python3 tools/generate_turret_modules.py    # livros de modulo (sem dependencia externa)
+python3 tools/generate_logo.py              # logo 400x400 da pagina do CurseForge
 ```
 
 O ultimo faz mais que textura: a partir de **uma tabela so**, ele escreve a
@@ -737,6 +738,7 @@ docs/images/                  imagens desta documentacao
 docs/DESENVOLVIMENTO.md       diario tecnico e status de verificacao
 docs/DEVELOPMENT.md           o mesmo diario, em ingles
 docs/CURSEFORGE.md            texto da pagina do projeto no CurseForge
+docs/curseforge/logo.png      logo 400x400 da pagina, gerado por script
 ```
 
 Cada sub-projeto compila `common/` junto com o seu proprio pacote

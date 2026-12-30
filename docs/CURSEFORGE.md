@@ -42,6 +42,26 @@ than one: **Mobs** (the siege AI is the centrepiece) and **Server Utility**
 https://github.com/CaioRomano/Defend-The-Block-Minecraft-Mod-1.21-
 ```
 
+## Field: Logo
+
+Upload **`docs/curseforge/logo.png`** — 400x400, exactly 1:1, which is what the
+Author Portal requires. It is the Nexus emblem blown up with nearest neighbor,
+over the mod's own dark palette.
+
+It is generated, not drawn by hand. Change the Nexus texture and the logo is one
+command behind it:
+
+```bash
+python3 tools/generate_logo.py
+```
+
+Two decisions worth knowing before you touch it. The logo uses the **inner
+crop** of the texture rather than the whole block, because the block's lit bevel
+only runs along the top and left — correct pixel art at 16px, but a crooked "L"
+when blown up 24 times. The frame you see is rebuilt here as four symmetric
+corner brackets. And there is **no text in it**: CurseForge shows the logo at
+around 64px in listings, where a mod name would be an unreadable smudge.
+
 ---
 
 ## Field: Description (the page body)
@@ -226,8 +246,6 @@ Bug reports and suggestions are welcome in the issue tracker there.
 
 The page text above is finished; these are the parts that need you, not a file:
 
-- **Project logo**, 400x400 and square — the Author Portal rejects other
-  aspect ratios. The Nexus texture scaled up on a dark background would work.
 - **Screenshots**, three or four. Worth having: the Nexus with a wall around it,
   a night with the horde arriving, turrets firing, the stats screen with modules
   installed. `/dtb forcewave` starts an invasion without waiting for dusk, and
