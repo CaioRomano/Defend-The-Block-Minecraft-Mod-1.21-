@@ -201,8 +201,6 @@ ZOMBIE_SHELL_D = rgba("#31552d")
 EGG_SPOTS = {
     "ladder_zombie_egg": rgba("#a9773f"),   # madeira da escada
     "tnt_zombie_egg": rgba("#d33b30"),      # vermelho da TNT
-    "builder_zombie_egg": rgba("#8d8d94"),  # cinza da pedra
-    "fire_zombie_egg": rgba("#f08a25"),     # laranja do fogo
     "miner_zombie_egg": rgba("#c2c2cc"),    # ferro da picareta
 }
 
