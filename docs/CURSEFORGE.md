@@ -167,6 +167,56 @@ Picked the wrong pair? A **grindstone** strips every module and frees the slots.
 Range plus rate of fire makes support artillery. Damage plus venom makes an
 execution post. Quiver plus scavenger barely ever needs resupplying.
 
+## Crafting
+
+Everything is crafted at a normal table, and **every recipe shows up in the
+vanilla recipe book** once you hold the ingredients — no wiki tab-hopping. The
+gallery on this page has a shot of each one.
+
+**Nexus Block** — the one block the whole mod is about.
+
+```
+O D O      O = Obsidian
+D E D      D = Diamond
+O D O      E = Eye of Ender
+```
+
+**Arrow Turret** — starts at wooden tier; feed it iron, gold, diamond and
+emerald to climb.
+
+```
+ C         C = Crossbow
+I R I      R = Block of Redstone
+I I I      I = Iron Ingot
+```
+
+**Gathering Totem** — pulls every player carrying one to the Nexus. 30s
+cooldown.
+
+```
+G E G      G = Gold Ingot
+G P G      E = Emerald
+ G         P = Ender Pearl
+```
+
+**The nine module books.** All of them take **one book in the centre**, which is
+what makes them read as a family in the recipe book:
+
+| Module | Around the book |
+|---|---|
+| Range | 3x spyglass (top and sides) + ender pearl below |
+| Damage | 2x flint (top and bottom) + 2x diamond (sides) |
+| Fortitude | 3x block of iron (top and sides) + obsidian below |
+| Rate of Fire | 3x block of redstone (top and sides) + block of quartz below |
+| Quiver | leather above + 2x arrow (sides) + chest below |
+| Volley | 5x arrow (top row and sides) + dispenser below |
+| Scavenger | hopper above + 2x emerald (sides) + feather below |
+| Frost | 2x blue ice (top and bottom) + 2x packed ice (sides) |
+| Venom | 2x spider eye (top and bottom) + 2x fermented spider eye (sides) |
+
+Mob eggs for the special zombies exist in the creative tab for testing, and have
+no recipe on purpose.
+
 ## The rhythm of a campaign
 
 Placing the Nexus does not throw an invasion at you that same night — you get
@@ -246,9 +296,12 @@ Bug reports and suggestions are welcome in the issue tracker there.
 
 The page text above is finished; these are the parts that need you, not a file:
 
-- **Screenshots**, three or four. Worth having: the Nexus with a wall around it,
-  a night with the horde arriving, turrets firing, the stats screen with modules
-  installed. `/dtb forcewave` starts an invasion without waiting for dusk, and
-  `/dtb multiplier` fills the screen for the shot.
+- **Crafting images only.** The gallery gets one shot per recipe — the twelve
+  listed under Crafting above — and nothing else. Gameplay, the base, the Nexus
+  in place, the horde arriving, turrets firing: all of that is **carried by the
+  page text**, deliberately, and no screenshot is pending for any of it. A
+  recipe is the one thing prose genuinely cannot replace, because the player
+  wants to see the grid; everything else reads fine as words and stays honest
+  without staged shots.
 - **The two jars**, built with `./gradlew buildAll`, uploaded one per Minecraft
   version with the matching game version tagged on each file.
