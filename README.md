@@ -303,8 +303,9 @@ Cooldown de 30s.
 
 ### 🥚 Ovos de invasor
 
-A aba do mod tem um **ovo para cada zumbi especial** — escadas, TNT, construtor,
-isqueiro e picareta. O mob nasce com aquela habilidade garantida, ja recrutado
+A aba do mod tem um **ovo para cada zumbi especial** — sao **tres**: o das
+escadas (o construtor), o da TNT e o mineiro (o sapador, que leva picareta e
+isqueiro). O mob nasce com aquela habilidade garantida, ja recrutado
 pela invasao, e marcha para o Nexus normalmente. Ele **nao entra na contagem
 oficial da onda**, entao invocar varios nao bagunca o HUD — servem para testar
 cada comportamento isoladamente.

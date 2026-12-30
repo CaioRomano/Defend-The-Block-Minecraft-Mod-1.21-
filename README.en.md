@@ -301,8 +301,9 @@ to the Nexus. Handy for regrouping the team when night falls. 30s cooldown.
 
 ### 🥚 Invader eggs
 
-The mod's tab has **one egg per special zombie** — ladder, TNT, builder,
-firestarter and miner. The mob spawns with that ability guaranteed, already
+The mod's tab has **one egg per special zombie** — **three** of them: ladder
+(the builder), TNT, and miner (the sapper, which carries both pickaxe and flint
+and steel). The mob spawns with that ability guaranteed, already
 recruited by the invasion, and marches to the Nexus normally. It **does not
 count toward the wave's official tally**, so spawning several will not mess up
 the HUD — they exist to test each behaviour in isolation.
