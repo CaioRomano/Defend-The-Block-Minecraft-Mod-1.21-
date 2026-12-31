@@ -70,6 +70,12 @@ Paste everything from here down. The portal's editor accepts pasted rich text,
 so headings, tables and lists survive the paste; check the table rendering once
 in the preview before you publish.
 
+**About the images.** The Crafting section below points at the files in
+`docs/images/`. Those paths will not resolve on CurseForge — the site serves
+images from its own gallery. So: upload the twelve PNGs to the project's
+**Images** tab first, then replace each `docs/images/craft_*.png` with the URL
+the gallery gives you. The alt text can stay as it is.
+
 ---
 
 # Defend The Block
@@ -181,6 +187,8 @@ D E D      D = Diamond
 O D O      E = Eye of Ender
 ```
 
+![Nexus Block recipe](docs/images/craft_nexus_block.png)
+
 **Arrow Turret** — starts at wooden tier; feed it iron, gold, diamond and
 emerald to climb.
 
@@ -190,6 +198,8 @@ I R I      R = Block of Redstone
 I I I      I = Iron Ingot
 ```
 
+![Arrow Turret recipe](docs/images/craft_arrow_turret.png)
+
 **Gathering Totem** — pulls every player carrying one to the Nexus. 30s
 cooldown.
 
@@ -198,6 +208,8 @@ G E G      G = Gold Ingot
 G P G      E = Emerald
  G         P = Ender Pearl
 ```
+
+![Gathering Totem recipe](docs/images/craft_gathering_totem.png)
 
 **The nine module books.** All of them take **one book in the centre**, which is
 what makes them read as a family in the recipe book:
@@ -213,6 +225,42 @@ what makes them read as a family in the recipe book:
 | Scavenger | hopper above + 2x emerald (sides) + feather below |
 | Frost | 2x blue ice (top and bottom) + 2x packed ice (sides) |
 | Venom | 2x spider eye (top and bottom) + 2x fermented spider eye (sides) |
+
+**Range**
+
+![Range module recipe](docs/images/craft_turret_module_range.png)
+
+**Damage**
+
+![Damage module recipe](docs/images/craft_turret_module_damage.png)
+
+**Fortitude**
+
+![Fortitude module recipe](docs/images/craft_turret_module_fortitude.png)
+
+**Rate of Fire**
+
+![Rate of Fire module recipe](docs/images/craft_turret_module_rapid.png)
+
+**Quiver**
+
+![Quiver module recipe](docs/images/craft_turret_module_quiver.png)
+
+**Volley**
+
+![Volley module recipe](docs/images/craft_turret_module_volley.png)
+
+**Scavenger**
+
+![Scavenger module recipe](docs/images/craft_turret_module_scavenger.png)
+
+**Frost**
+
+![Frost module recipe](docs/images/craft_turret_module_frost.png)
+
+**Venom**
+
+![Venom module recipe](docs/images/craft_turret_module_venom.png)
 
 Mob eggs for the special zombies exist in the creative tab for testing, and have
 no recipe on purpose.
@@ -296,12 +344,13 @@ Bug reports and suggestions are welcome in the issue tracker there.
 
 The page text above is finished; these are the parts that need you, not a file:
 
-- **Crafting images only.** The gallery gets one shot per recipe — the twelve
-  listed under Crafting above — and nothing else. Gameplay, the base, the Nexus
-  in place, the horde arriving, turrets firing: all of that is **carried by the
-  page text**, deliberately, and no screenshot is pending for any of it. A
-  recipe is the one thing prose genuinely cannot replace, because the player
-  wants to see the grid; everything else reads fine as words and stays honest
-  without staged shots.
+- **Upload the twelve crafting images** from `docs/images/craft_*.png` to the
+  project's Images tab, then swap the paths in the Crafting section for the
+  gallery URLs. That is the whole gallery: gameplay, the base, the Nexus in
+  place, the horde arriving, turrets firing are all **carried by the page
+  text**, deliberately, and no screenshot is pending for any of them. A recipe
+  is the one thing prose genuinely cannot replace, because the player wants to
+  see the grid; everything else reads fine as words and stays honest without
+  staged shots.
 - **The two jars**, built with `./gradlew buildAll`, uploaded one per Minecraft
   version with the matching game version tagged on each file.

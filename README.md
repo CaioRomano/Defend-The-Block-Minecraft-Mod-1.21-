@@ -192,6 +192,8 @@ D E D      D = Diamante
 O D O      E = Olho do Ender
 ```
 
+![Receita do Nexus](docs/images/craft_nexus_block.png)
+
 - Funciona **so no Overworld**.
 - **Apenas o primeiro** conta. Colocou um segundo? Ele volta para o inventario.
 - Depois de colocado **nao sai mais**: nao quebra na mao, nao quebra no
@@ -206,6 +208,8 @@ O D O      E = Olho do Ender
 I R I      R = Bloco de Redstone
 I I I      I = Barra de Ferro
 ```
+
+![Receita da torreta](docs/images/craft_arrow_turret.png)
 
 Uma besta montada num trepe que **gira sozinha para o alvo** e atira. E uma
 entidade, nao um bloco. Ela **so dispara quando esta de fato apontada** — gira
@@ -274,6 +278,49 @@ nao precisa de reabastecimento.
 livro de novo na mesma torreta sobe o grau ate o maximo daquele modulo. Uma
 receita por tipo, e nao uma por combinacao de tipo e grau.
 
+<details>
+<summary><b>Ver as receitas dos nove modulos</b></summary>
+
+<br>
+
+**🔵 Alcance**
+
+![Receita do modulo range](docs/images/craft_turret_module_range.png)
+
+**🔴 Dano**
+
+![Receita do modulo damage](docs/images/craft_turret_module_damage.png)
+
+**🟢 Fortificacao**
+
+![Receita do modulo fortitude](docs/images/craft_turret_module_fortitude.png)
+
+**🟡 Cadencia**
+
+![Receita do modulo rapid](docs/images/craft_turret_module_rapid.png)
+
+**🟠 Aljava**
+
+![Receita do modulo quiver](docs/images/craft_turret_module_quiver.png)
+
+**🩷 Salva**
+
+![Receita do modulo volley](docs/images/craft_turret_module_volley.png)
+
+**🟤 Catador**
+
+![Receita do modulo scavenger](docs/images/craft_turret_module_scavenger.png)
+
+**🩵 Gelo**
+
+![Receita do modulo frost](docs/images/craft_turret_module_frost.png)
+
+**💚 Veneno**
+
+![Receita do modulo venom](docs/images/craft_turret_module_venom.png)
+
+</details>
+
 Detalhes que valem saber:
 
 - 🎯 **Salva e Catador nao se anulam.** O disparo inteiro sempre custou uma
@@ -295,6 +342,8 @@ G E G      G = Barra de Ouro
 G P G      E = Esmeralda
  G         P = Perola do Ender
 ```
+
+![Receita do totem](docs/images/craft_gathering_totem.png)
 
 Usado com o **mesmo gesto de colocar um bloco** — clique direito, no ar ou numa
 superficie — mas nao coloca nada. Puxa para o Nexus **todos os jogadores que
