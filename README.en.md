@@ -190,6 +190,8 @@ D E D      D = Diamond
 O D O      E = Eye of Ender
 ```
 
+![Nexus recipe](docs/images/craft_nexus_block.png)
+
 - Works **only in the Overworld**.
 - **Only the first one counts.** Place a second and it returns to your inventory.
 - Once placed **it never comes out**: it does not break by hand, does not break
@@ -204,6 +206,8 @@ O D O      E = Eye of Ender
 I R I      R = Block of Redstone
 I I I      I = Iron Ingot
 ```
+
+![Turret recipe](docs/images/craft_arrow_turret.png)
 
 A crossbow on a tripod that **turns to its target on its own** and fires. It is
 an entity, not a block. It **only fires once actually aimed** — it turns first
@@ -273,6 +277,49 @@ barely ever needs resupplying.
 again to the same turret raises its grade up to that module's maximum. One
 recipe per type, rather than one per type-and-grade combination.
 
+<details>
+<summary><b>See the nine module recipes</b></summary>
+
+<br>
+
+**🔵 Range**
+
+![range module recipe](docs/images/craft_turret_module_range.png)
+
+**🔴 Damage**
+
+![damage module recipe](docs/images/craft_turret_module_damage.png)
+
+**🟢 Fortitude**
+
+![fortitude module recipe](docs/images/craft_turret_module_fortitude.png)
+
+**🟡 Rate of Fire**
+
+![rapid module recipe](docs/images/craft_turret_module_rapid.png)
+
+**🟠 Quiver**
+
+![quiver module recipe](docs/images/craft_turret_module_quiver.png)
+
+**🩷 Volley**
+
+![volley module recipe](docs/images/craft_turret_module_volley.png)
+
+**🟤 Scavenger**
+
+![scavenger module recipe](docs/images/craft_turret_module_scavenger.png)
+
+**🩵 Frost**
+
+![frost module recipe](docs/images/craft_turret_module_frost.png)
+
+**💚 Venom**
+
+![venom module recipe](docs/images/craft_turret_module_venom.png)
+
+</details>
+
 Details worth knowing:
 
 - 🎯 **Volley and Scavenger do not cancel out.** A shot has always cost exactly
@@ -294,6 +341,8 @@ G E G      G = Gold Ingot
 G P G      E = Emerald
  G         P = Ender Pearl
 ```
+
+![Totem recipe](docs/images/craft_gathering_totem.png)
 
 Used with the **same gesture as placing a block** — right click, in the air or
 on a surface — but it places nothing. It pulls **every player carrying a totem**

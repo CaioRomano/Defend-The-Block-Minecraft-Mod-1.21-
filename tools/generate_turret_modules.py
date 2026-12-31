@@ -184,10 +184,14 @@ def main():
                        "textures": {"layer0": f"defendtheblock:item/{item}"}}, f, indent=2)
             f.write("\n")
 
-        # Receita: mesma forma nas duas versoes, so o campo do resultado muda
-        # ("item" no 1.20.1, "id" no 1.21).
-        for version, result_key in (("1.20.1", "item"), ("1.21.1", "id")):
-            path = f"{ROOT}/fabric-{version}/src/main/resources/data/defendtheblock/recipes/{item}.json"
+        # Receita: mesma forma nas duas versoes, mudam duas coisas.
+        # O campo do resultado ("item" no 1.20.1, "id" no 1.21) e a PASTA: a
+        # 1.21 renomeou os diretorios de datapack para o singular, entao e
+        # "recipes/" no 1.20.1 e "recipe/" no 1.21.1. Pasta errada nao da erro
+        # nenhum: o jogo simplesmente nao acha a receita.
+        for version, result_key, folder in (("1.20.1", "item", "recipes"),
+                                            ("1.21.1", "id", "recipe")):
+            path = f"{ROOT}/fabric-{version}/src/main/resources/data/defendtheblock/{folder}/{item}.json"
             with open(path, "w") as f:
                 json.dump({
                     "type": "minecraft:crafting_shaped",
