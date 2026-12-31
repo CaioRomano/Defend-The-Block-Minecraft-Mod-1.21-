@@ -67,8 +67,16 @@ around 64px in listings, where a mod name would be an unreadable smudge.
 ## Field: Description (the page body)
 
 Paste everything from here down. The portal's editor accepts pasted rich text,
-so headings, tables and lists survive the paste; check the table rendering once
-in the preview before you publish.
+so headings and lists survive the paste.
+
+**No markdown tables in the body below, on purpose.** Pipe tables are a GitHub
+extension, not core markdown, and the CurseForge editor did not render them
+when this page was first pasted in. So the turret tier stats are a fixed-width
+code block — which lines the columns up without needing a table parser — and
+everything else that was a table is a list. If a later version of the editor
+does handle tables, converting back is easy; leave it as is until you have
+seen it work in the live preview, because the failure mode is a wall of pipe
+characters on a public page.
 
 **About the images.** The Crafting section below points at the files in
 `docs/images/`. Those paths will not resolve on CurseForge — the site serves
@@ -130,13 +138,15 @@ material tiers, from wooden to emerald, and **range climbs steeply** between
 them on purpose: it is the attribute that changes the turret's role. A wooden
 one covers the Nexus surroundings; an emerald one is artillery.
 
-| Tier | Damage | Range | Reload | Health | Magazine |
-|---|---|---|---|---|---|
-| Wooden | 2.0 | 14 | 2.0s | 20 | 64 |
-| Iron | 3.0 | 21 | 1.6s | 30 | 96 |
-| Golden | 4.0 | 28 | 1.2s | 40 | 128 |
-| Diamond | 5.5 | 36 | 0.8s | 55 | 192 |
-| Emerald | 7.0 | 46 | 0.5s | 75 | 256 |
+```
+Tier     Damage  Range  Reload  Health  Magazine
+-------  ------  -----  ------  ------  --------
+Wooden      2.0     14    2.0s      20        64
+Iron        3.0     21    1.6s      30        96
+Golden      4.0     28    1.2s      40       128
+Diamond     5.5     36    0.8s      55       192
+Emerald     7.0     46    0.5s      75       256
+```
 
 Upgrading is **per unit**: every correct material you click in counts as one
 point, and the turret levels up on its own once it reaches the total. You never
@@ -154,17 +164,15 @@ identical. **Modules** exist for the opposite reason: each touches one
 attribute, and every turret accepts **at most two types**. That cap is what
 turns the system into a decision.
 
-| Module | Grades | Effect per grade |
-|---|---|---|
-| Range | 3 | +15% range |
-| Damage | 3 | +20% arrow damage |
-| Fortitude | 3 | +25% turret max health |
-| Rate of Fire | 3 | −15% reload time |
-| Quiver | 3 | +50% magazine capacity |
-| Volley | 2 | +1 arrow per shot, at no extra ammo cost |
-| Scavenger | 3 | +20% chance to spend no arrow |
-| Frost | 3 | Arrows apply Slowness |
-| Venom | 3 | Arrows apply Poison |
+- **Range** — +15% range per grade, up to 3 grades
+- **Damage** — +20% arrow damage per grade, up to 3
+- **Fortitude** — +25% turret max health per grade, up to 3
+- **Rate of Fire** — −15% reload time per grade, up to 3
+- **Quiver** — +50% magazine capacity per grade, up to 3
+- **Volley** — +1 arrow per shot at no extra ammo cost, up to 2 grades
+- **Scavenger** — +20% chance to spend no arrow per grade, up to 3
+- **Frost** — arrows apply Slowness, up to 3 grades
+- **Venom** — arrows apply Poison, up to 3 grades
 
 Grades are not separate items: apply the same book again to raise the grade, up
 to that module's maximum. One recipe per module type, not one per combination.
@@ -214,17 +222,15 @@ G P G      E = Emerald
 **The nine module books.** All of them take **one book in the centre**, which is
 what makes them read as a family in the recipe book:
 
-| Module | Around the book |
-|---|---|
-| Range | 3x spyglass (top and sides) + ender pearl below |
-| Damage | 2x flint (top and bottom) + 2x diamond (sides) |
-| Fortitude | 3x block of iron (top and sides) + obsidian below |
-| Rate of Fire | 3x block of redstone (top and sides) + block of quartz below |
-| Quiver | leather above + 2x arrow (sides) + chest below |
-| Volley | 5x arrow (top row and sides) + dispenser below |
-| Scavenger | hopper above + 2x emerald (sides) + feather below |
-| Frost | 2x blue ice (top and bottom) + 2x packed ice (sides) |
-| Venom | 2x spider eye (top and bottom) + 2x fermented spider eye (sides) |
+- **Range** — 3x spyglass (top and sides) + ender pearl below
+- **Damage** — 2x flint (top and bottom) + 2x diamond (sides)
+- **Fortitude** — 3x block of iron (top and sides) + obsidian below
+- **Rate of Fire** — 3x block of redstone (top and sides) + block of quartz below
+- **Quiver** — leather above + 2x arrow (sides) + chest below
+- **Volley** — 5x arrow (top row and sides) + dispenser below
+- **Scavenger** — hopper above + 2x emerald (sides) + feather below
+- **Frost** — 2x blue ice (top and bottom) + 2x packed ice (sides)
+- **Venom** — 2x spider eye (top and bottom) + 2x fermented spider eye (sides)
 
 **Range**
 
@@ -297,10 +303,8 @@ world you accept losing.
 
 ## Requirements
 
-| Minecraft | Mod loader | Java |
-|---|---|---|
-| 1.20.1 | Fabric Loader + Fabric API | 17+ |
-| 1.21.1 | Fabric Loader + Fabric API | 21+ |
+- **Minecraft 1.20.1** — Fabric Loader + Fabric API, Java 17 or newer
+- **Minecraft 1.21.1** — Fabric Loader + Fabric API, Java 21 or newer
 
 **Fabric API is required.** Each Minecraft version has its own jar — download
 the one matching your installation. Works in single player and on dedicated
